@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>S.E.R.E. Výcvikový tréner</title>
+<style>
+:root{--bg:#0a0a0a;--bg2:#111;--bg3:#1a1a1a;--bg4:#222;--border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.14);--text:#e8e8e8;--text2:#999;--text3:#555;--s:#4a9e6a;--sbg:rgba(74,158,106,0.12);--sb:rgba(74,158,106,0.3);--e:#7b6fd4;--ebg:rgba(123,111,212,0.12);--eb:rgba(123,111,212,0.3);--r:#d45f5f;--rbg:rgba(212,95,95,0.12);--rb:rgba(212,95,95,0.3);--x:#4a8fd4;--xbg:rgba(74,143,212,0.12);--xb:rgba(74,143,212,0.3);--w:#d4a44a;--wbg:rgba(212,164,74,0.12);--wb:rgba(212,164,74,0.3);--rad:10px;--rads:6px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-size:15px;line-height:1.6;min-height:100vh}
+.app-header{background:var(--bg2);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.ahi{display:flex;align-items:center;gap:12px;padding:11px 16px}
+.app-logo{display:flex;gap:3px}
+.app-logo span{width:20px;height:20px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.ls{background:var(--sbg);color:var(--s);border:1px solid var(--sb)}
+.le{background:var(--ebg);color:var(--e);border:1px solid var(--eb)}
+.lr{background:var(--rbg);color:var(--r);border:1px solid var(--rb)}
+.lx{background:var(--xbg);color:var(--x);border:1px solid var(--xb)}
+.app-title{font-size:14px;font-weight:600}
+.app-sub{font-size:11px;color:var(--text3);margin-top:1px}
+.module-tabs{display:flex;overflow-x:auto;padding:0 16px;gap:2px;border-top:1px solid var(--border);scrollbar-width:none;-ms-overflow-style:none}
+.module-tabs::-webkit-scrollbar{display:none}
+.mod-tab{flex-shrink:0;padding:9px 14px;font-size:12px;font-weight:500;cursor:pointer;color:var(--text3);border:none;background:none;border-bottom:2px solid transparent;transition:all 0.2s;white-space:nowrap}
+.mod-tab:hover{color:var(--text2)}
+.mod-tab.active{color:var(--text);border-bottom-color:var(--text)}
+.mod-tab.ts{color:var(--s)}.mod-tab.ts.active{border-bottom-color:var(--s)}
+.mod-tab.te{color:var(--e)}.mod-tab.te.active{border-bottom-color:var(--e)}
+.mod-tab.tr{color:var(--r)}.mod-tab.tr.active{border-bottom-color:var(--r)}
+.mod-tab.tx{color:var(--x)}.mod-tab.tx.active{border-bottom-color:var(--x)}
+.module-page{display:none;padding:14px 14px 70px;max-width:680px;margin:0 auto}
+.module-page.active{display:block}
+.sec-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.sec-tab{padding:6px 13px;font-size:12px;font-weight:500;cursor:pointer;border-radius:20px;border:1px solid var(--border2);background:var(--bg3);color:var(--text2);transition:all 0.15s}
+.sec-tab:hover{background:var(--bg4);color:var(--text)}
+.sec-tab.active{background:var(--text);color:var(--bg);border-color:transparent}
+.section-content{display:none}
+.section-content.active{display:block}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rad);padding:13px;margin-bottom:9px}
+.card-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:9px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.badge{font-size:10px;font-weight:600;padding:2px 8px;border-radius:10px;border:1px solid}
+.bs{background:var(--sbg);color:var(--s);border-color:var(--sb)}
+.be{background:var(--ebg);color:var(--e);border-color:var(--eb)}
+.br{background:var(--rbg);color:var(--r);border-color:var(--rb)}
+.bx{background:var(--xbg);color:var(--x);border-color:var(--xb)}
+.bw{background:var(--wbg);color:var(--w);border-color:var(--wb)}
+.bn{background:var(--bg4);color:var(--text2);border-color:var(--border2)}
+.body-text{font-size:13px;color:var(--text2);line-height:1.7}
+.callout{padding:10px 13px;border-radius:var(--rads);font-size:13px;line-height:1.6;margin:9px 0;border-left:3px solid}
+.co{background:rgba(74,158,106,0.08);border-color:var(--s);color:#7fcfa0}
+.cw{background:rgba(212,164,74,0.08);border-color:var(--w);color:#d4aa6a}
+.cd{background:rgba(212,95,95,0.08);border-color:var(--r);color:#d47f7f}
+.ci{background:rgba(74,143,212,0.08);border-color:var(--x);color:#7ab0d4}
+.bl{list-style:none}
+.bl li{padding:4px 0;font-size:13px;color:var(--text2);padding-left:16px;position:relative;line-height:1.5}
+.bl li::before{content:"—";position:absolute;left:0;color:var(--text3)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+@media(max-width:480px){.g3{grid-template-columns:1fr 1fr}.g4{grid-template-columns:1fr 1fr}}
+.gi{padding:9px;background:var(--bg3);border-radius:var(--rads);border:1px solid var(--border)}
+.gi-title{font-size:12px;font-weight:600;margin-bottom:3px}
+.gi-desc{font-size:11px;color:var(--text3);line-height:1.4}
+.gis{border-color:var(--sb)}.gis .gi-title{color:var(--s)}
+.gie{border-color:var(--eb)}.gie .gi-title{color:var(--e)}
+.gir{border-color:var(--rb)}.gir .gi-title{color:var(--r)}
+.gix{border-color:var(--xb)}.gix .gi-title{color:var(--x)}
+.accordion{border:1px solid var(--border);border-radius:var(--rads);overflow:hidden;margin-bottom:7px}
+.acc-head{padding:10px 13px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:500;background:var(--bg3);user-select:none;color:var(--text);transition:background 0.15s}
+.acc-head:hover{background:var(--bg4)}
+.acc-arrow{font-size:11px;color:var(--text3);transition:transform 0.2s}
+.acc-body{display:none;padding:11px 13px;font-size:13px;line-height:1.7;color:var(--text2);background:var(--bg2)}
+.acc-body.open{display:block}
+.acc-arrow.open{transform:rotate(180deg)}
+.timeline{display:flex;flex-direction:column}
+.tl-item{display:flex;gap:0;align-items:stretch}
+.tl-left{display:flex;flex-direction:column;align-items:center;min-width:38px}
+.tl-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.tl-line{width:1px;flex:1;margin:2px auto;background:var(--border2)}
+.tl-content{padding:0 0 15px 11px;flex:1}
+.tl-title{font-size:13px;font-weight:600;margin-bottom:3px}
+.tl-desc{font-size:12px;color:var(--text3);line-height:1.6}
+.tl-item:last-child .tl-line{display:none}
+.tl-item:last-child .tl-content{padding-bottom:0}
+.ds{background:var(--sbg);color:var(--s);border:1px solid var(--sb)}
+.de{background:var(--ebg);color:var(--e);border:1px solid var(--eb)}
+.dr{background:var(--rbg);color:var(--r);border:1px solid var(--rb)}
+.dx{background:var(--xbg);color:var(--x);border:1px solid var(--xb)}
+.dn{background:var(--bg4);color:var(--text2);border:1px solid var(--border2)}
+.dehy-row{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--border)}
+.dehy-row:last-child{border-bottom:none}
+.dehy-pct{font-size:13px;font-weight:600;min-width:38px;color:var(--r)}
+.dehy-text{font-size:12px;color:var(--text2);line-height:1.5}
+.sarneg-grid{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px;background:var(--bg3);padding:11px;border-radius:var(--rads);border:1px solid var(--border)}
+.snc{background:var(--bg4);border-radius:4px;padding:5px 7px;text-align:center;min-width:44px;border:1px solid var(--border)}
+.snl{font-size:15px;font-weight:700;color:var(--s);font-family:monospace}
+.snn{font-size:11px;color:var(--text3);margin-top:1px}
+.sem-row{display:flex;gap:11px;align-items:flex-start;padding:11px;border-radius:var(--rads);margin-bottom:7px}
+.sem-dot{width:13px;height:13px;border-radius:50%;flex-shrink:0;margin-top:3px}
+.semR{background:rgba(212,95,95,0.12)}.semR .sem-dot{background:#d45f5f}.semR .sem-title{color:#d47f7f;font-size:13px;font-weight:600;margin-bottom:3px}
+.semO{background:rgba(212,164,74,0.10)}.semO .sem-dot{background:#d4a44a}.semO .sem-title{color:#d4b470;font-size:13px;font-weight:600;margin-bottom:3px}
+.semG{background:rgba(74,158,106,0.10)}.semG .sem-dot{background:#4a9e6a}.semG .sem-title{color:#7fcfa0;font-size:13px;font-weight:600;margin-bottom:3px}
+.sem-desc{font-size:12px;color:var(--text3);line-height:1.5}
+.radio-script{background:var(--bg3);border-radius:var(--rads);border:1px solid var(--border);overflow:hidden}
+.rs-row{display:flex;gap:9px;padding:7px 12px;border-bottom:1px solid var(--border);font-size:12px}
+.rs-row:last-child{border-bottom:none}
+.rs-who{min-width:34px;font-weight:700;color:var(--s);font-family:monospace}
+.rs-text{color:var(--text2);line-height:1.5}
+.b4{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:8px}
+@media(max-width:400px){.b4{grid-template-columns:1fr 1fr}}
+.b4i{background:var(--rbg);border:1px solid var(--rb);border-radius:var(--rads);padding:9px;text-align:center}
+.b4n{font-size:11px;color:var(--r);font-family:monospace;font-weight:700}
+.b4v{font-size:12px;font-weight:600;color:var(--text);margin-top:3px}
+.sere-big{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0}
+@media(max-width:400px){.sere-big{grid-template-columns:1fr 1fr}}
+.sbi{border-radius:var(--rad);padding:13px 9px;text-align:center}
+.sbl{font-size:30px;font-weight:800;line-height:1}
+.sbw{font-size:12px;font-weight:600;margin-top:4px}
+.sbsk{font-size:11px;margin-top:2px;opacity:.7}
+.sbs{background:var(--sbg);border:1px solid var(--sb)}.sbs .sbl,.sbs .sbw{color:var(--s)}
+.sbe{background:var(--ebg);border:1px solid var(--eb)}.sbe .sbl,.sbe .sbw{color:var(--e)}
+.sbr{background:var(--rbg);border:1px solid var(--rb)}.sbr .sbl,.sbr .sbw{color:var(--r)}
+.sbx{background:var(--xbg);border:1px solid var(--xb)}.sbx .sbl,.sbx .sbw{color:var(--x)}
+.qhdr{display:flex;align-items:center;gap:11px;background:var(--bg3);border-radius:var(--rads);padding:10px 13px;margin-bottom:13px;border:1px solid var(--border)}
+.qpw{flex:1;height:4px;background:var(--bg4);border-radius:2px;overflow:hidden}
+.qpb{height:100%;background:var(--text);border-radius:2px;transition:width 0.3s}
+.qpt{font-size:12px;color:var(--text3);white-space:nowrap}
+.qnum{font-size:11px;color:var(--text3);margin-bottom:5px;font-weight:500}
+.qtext{font-size:14px;font-weight:500;line-height:1.6;margin-bottom:13px;color:var(--text)}
+.opts{display:flex;flex-direction:column;gap:7px}
+.ob{padding:11px 13px;border:1px solid var(--border2);border-radius:var(--rads);background:var(--bg3);color:var(--text);font-size:13px;text-align:left;cursor:pointer;transition:all 0.15s;line-height:1.5;width:100%}
+.ob:hover:not(:disabled){background:var(--bg4);border-color:rgba(255,255,255,0.2)}
+.ob.correct{background:rgba(74,158,106,0.15);border-color:var(--s);color:#9fddb8}
+.ob.wrong{background:rgba(212,95,95,0.15);border-color:var(--r);color:#d47f7f}
+.ob.reveal{background:rgba(74,143,212,0.15);border-color:var(--x);color:#7ab0d4}
+.fb{margin-top:11px;padding:11px 13px;border-radius:var(--rads);font-size:13px;line-height:1.6}
+.fbok{background:rgba(74,158,106,0.1);color:#7fcfa0;border:1px solid var(--sb)}
+.fberr{background:rgba(212,95,95,0.1);color:#d47f7f;border:1px solid var(--rb)}
+.nbtn{margin-top:11px;padding:11px 18px;background:var(--text);color:var(--bg);border:none;border-radius:var(--rads);font-size:13px;font-weight:700;cursor:pointer;transition:opacity 0.15s;width:100%}
+.nbtn:hover{opacity:0.85}
+.rcard{text-align:center;padding:1.8rem 1.2rem;background:var(--bg2);border:1px solid var(--border);border-radius:var(--rad)}
+.rscore{font-size:50px;font-weight:800;margin-bottom:5px}
+.rlabel{font-size:14px;color:var(--text2);margin-bottom:5px}
+.rrating{font-size:15px;font-weight:600;margin-bottom:1.4rem}
+.rbtn{padding:11px 26px;background:var(--text);color:var(--bg);border:none;border-radius:var(--rads);font-size:13px;font-weight:700;cursor:pointer}
+.doc-row{display:flex;gap:9px;padding:9px 11px;background:var(--bg3);border-radius:var(--rads);border:1px solid var(--border);margin-bottom:6px;align-items:flex-start}
+.doc-lbl{font-size:11px;font-family:monospace;font-weight:700;min-width:62px;margin-top:1px}
+.doc-desc{font-size:12px;color:var(--text2);line-height:1.5}
+.pr-step{display:flex;gap:9px;padding:8px 11px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--rads);margin-bottom:5px;align-items:center}
+.pr-en{font-size:11px;font-family:monospace;font-weight:700;min-width:52px;color:var(--x)}
+.pr-sk{font-size:12px;color:var(--text2)}
+.home-motto{font-size:20px;font-weight:800;letter-spacing:-.5px;background:linear-gradient(135deg,var(--s) 0%,var(--x) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:5px;text-align:center;padding-top:20px}
+.home-sub{font-size:13px;color:var(--text3);margin-bottom:18px;text-align:center}
+.module-cards{display:flex;flex-direction:column;gap:9px}
+.mcrd{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rad);padding:13px 14px;cursor:pointer;transition:all 0.15s;text-align:left;display:flex;align-items:center;gap:13px}
+.mcrd:hover{background:var(--bg3);border-color:var(--border2)}
+.mcltr{width:46px;height:46px;border-radius:var(--rads);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;flex-shrink:0}
+.mcs{background:var(--sbg);color:var(--s);border:1px solid var(--sb)}
+.mce{background:var(--ebg);color:var(--e);border:1px solid var(--eb)}
+.mcr{background:var(--rbg);color:var(--r);border:1px solid var(--rb)}
+.mcx{background:var(--xbg);color:var(--x);border:1px solid var(--xb)}
+.mco{background:var(--bg4);color:var(--text2);border:1px solid var(--border2)}
+.mc-title{font-size:14px;font-weight:700;margin-bottom:3px}
+.mc-desc{font-size:12px;color:var(--text3)}
+.mc-cnt{font-size:11px;color:var(--text3);margin-top:3px}
+.lvl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}
+.lvi{padding:11px 9px;border-radius:var(--rads);text-align:center;border:1px solid}
+.lvl{font-size:19px;font-weight:800;font-family:monospace}
+.lvt{font-size:12px;font-weight:600;margin-top:4px}
+.lvd{font-size:11px;margin-top:3px;line-height:1.4}
+.lva{background:rgba(74,158,106,0.08);border-color:var(--sb)}.lva .lvl,.lva .lvt{color:var(--s)}.lva .lvd{color:var(--text3)}
+.lvb{background:rgba(212,164,74,0.08);border-color:var(--wb)}.lvb .lvl,.lvb .lvt{color:var(--w)}.lvb .lvd{color:var(--text3)}
+.lvc{background:rgba(212,95,95,0.08);border-color:var(--rb)}.lvc .lvl,.lvc .lvt{color:var(--r)}.lvc .lvd{color:var(--text3)}
+.mono{font-family:monospace;background:var(--bg4);padding:2px 5px;border-radius:3px;font-size:12px;color:var(--s)}
+.pfooter{position:fixed;bottom:0;left:0;right:0;background:var(--bg2);border-top:1px solid var(--border);padding:7px 14px;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--text3);z-index:50}
+.pfdots{display:flex;gap:6px;align-items:center}
+.pfd{width:8px;height:8px;border-radius:50%;background:var(--bg4);border:1px solid var(--border2);transition:all 0.2s}
+.pfd.ds{background:var(--s);border-color:var(--s)}
+.pfd.de{background:var(--e);border-color:var(--e)}
+.pfd.dr{background:var(--r);border-color:var(--r)}
+.pfd.dx{background:var(--x);border-color:var(--x)}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:2px}
+.tag-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.tp{padding:4px 10px;border-radius:14px;font-size:11px;font-weight:500;border:1px solid}
+.tps{background:var(--sbg);color:var(--s);border-color:var(--sb)}
+.tpe{background:var(--ebg);color:var(--e);border-color:var(--eb)}
+.tpr{background:var(--rbg);color:var(--r);border-color:var(--rb)}
+.tpx{background:var(--xbg);color:var(--x);border-color:var(--xb)}
+.tpw{background:var(--wbg);color:var(--w);border-color:var(--wb)}
+.tpn{background:var(--bg4);color:var(--text2);border-color:var(--border2)}
+.conn-matrix{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+.conn-item{padding:9px 11px;border-radius:var(--rads);border:1px solid var(--border)}
+.conn-title{font-size:12px;font-weight:600}
+.conn-desc{font-size:11px;color:var(--text3);margin-top:3px;line-height:1.4}
+.axiom{padding:9px 13px;border-radius:var(--rads);background:var(--bg3);font-size:13px;color:var(--text2);line-height:1.6;border-left:3px solid var(--border2);margin-bottom:7px}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="ahi">
+    <div class="app-logo"><span class="ls">S</span><span class="le">E</span><span class="lr">R</span><span class="lx">E</span></div>
+    <div><div class="app-title">S.E.R.E. Tréner</div><div class="app-sub">Vojenský výcvikový program · NATO</div></div>
+  </div>
+  <div class="module-tabs">
+    <button class="mod-tab active" onclick="showMod('home')">Prehľad</button>
+    <button class="mod-tab ts" onclick="showMod('s')">S — Survival</button>
+    <button class="mod-tab te" onclick="showMod('e')">E — Evasion</button>
+    <button class="mod-tab tr" onclick="showMod('r')">R — Resistance</button>
+    <button class="mod-tab tx" onclick="showMod('x')">E — Extraction</button>
+    <button class="mod-tab" onclick="showMod('o')">Celok</button>
+  </div>
+</header>
+
+<!-- HOME -->
+<div id="pg-home" class="module-page active">
+<div class="home-motto">Prežiť. Uniknúť. Odolať. Vrátiť sa.</div>
+<div class="home-sub">5 modulov · 100 testových otázok · funguje offline</div>
+<div class="sere-big">
+  <div class="sbi sbs"><div class="sbl">S</div><div class="sbw">Survival</div><div class="sbsk">Prežitie</div></div>
+  <div class="sbi sbe"><div class="sbl">E</div><div class="sbw">Evasion</div><div class="sbsk">Únik</div></div>
+  <div class="sbi sbr"><div class="sbl">R</div><div class="sbw">Resistance</div><div class="sbsk">Odolávanie</div></div>
+  <div class="sbi sbx"><div class="sbl">E</div><div class="sbw">Extraction</div><div class="sbsk">Extrakcia</div></div>
+</div>
+<div class="module-cards">
+  <div class="mcrd" onclick="showMod('s')"><div class="mcltr mcs">S</div><div><div class="mc-title" style="color:var(--s)">Survival — Prežitie</div><div class="mc-desc">P-L-W-F, voda, oheň, prístrešok, navigácia, MGRS</div><div class="mc-cnt">5 sekcií · 20 otázok</div></div></div>
+  <div class="mcrd" onclick="showMod('e')"><div class="mcltr mce">E</div><div><div class="mc-title" style="color:var(--e)">Evasion — Únik</div><div class="mc-desc">5 fáz úniku, OCOKA, EPA, SPINS, RV/DAR systém</div><div class="mc-cnt">5 sekcií · 20 otázok</div></div></div>
+  <div class="mcrd" onclick="showMod('r')"><div class="mcltr mcr">R</div><div><div class="mc-title" style="color:var(--r)">Resistance — Odolávanie</div><div class="mc-desc">CAC, R2I, semafor, Big Four, Ženevská konvencia III</div><div class="mc-cnt">5 sekcií · 20 otázok</div></div></div>
+  <div class="mcrd" onclick="showMod('x')"><div class="mcltr mcx">E</div><div><div class="mc-title" style="color:var(--x)">Extraction — Extrakcia</div><div class="mc-desc">RADIO/NORDO, GTAS, RAS, NTP, ISOPREP, PR kódy</div><div class="mc-cnt">5 sekcií · 20 otázok</div></div></div>
+  <div class="mcrd" onclick="showMod('o')"><div class="mcltr mco">∑</div><div><div class="mc-title">Celkový prehľad SERE</div><div class="mc-desc">Čo je SERE, prepojenie pilierov, dokumentačný systém</div><div class="mc-cnt">6 sekcií · integrácia systému</div></div></div>
+</div>
+<div class="card" style="margin-top:11px">
+  <div class="card-title">Ako používať</div>
+  <ul class="bl">
+    <li>Vyber modul z hornej navigácie alebo kartičky vyššie</li>
+    <li>Každý modul má sekcie — prechádzaj tlačidlami pod navigáciou</li>
+    <li>TEST — 20 otázok so 4 možnosťami a vysvetlením každej odpovede</li>
+    <li>Funguje offline — ulož si HTML súbor do zariadenia</li>
+    <li>iPhone/Android: Zdieľaj → "Pridať na plochu" pre inštaláciu ako appka</li>
+  </ul>
+</div>
+</div>
+
+<!-- SURVIVAL MODULE -->
+<div id="pg-s" class="module-page">
+<div class="sec-tabs">
+  <button class="sec-tab active" onclick="showSec('s','uvod')">Úvod & PLFW</button>
+  <button class="sec-tab" onclick="showSec('s','voda')">Voda</button>
+  <button class="sec-tab" onclick="showSec('s','ohen')">Oheň</button>
+  <button class="sec-tab" onclick="showSec('s','prist')">Prístrešok</button>
+  <button class="sec-tab" onclick="showSec('s','navi')">Navigácia</button>
+  <button class="sec-tab" onclick="showSec('s','test');initQuiz('s')">TEST</button>
+</div>
+
+<div id="s-uvod" class="section-content active">
+<div class="card"><div class="card-title">Zásada troch <span class="badge br">kritická prioritizácia</span></div>
+<div class="g2">
+  <div class="gi gis"><div class="gi-title">3 minúty</div><div class="gi-desc">bez vzduchu</div></div>
+  <div class="gi gis"><div class="gi-title">3 hodiny</div><div class="gi-desc">bez prístrešku (extrém)</div></div>
+  <div class="gi gis"><div class="gi-title">3 dni</div><div class="gi-desc">bez vody</div></div>
+  <div class="gi gis"><div class="gi-title">3 týždne</div><div class="gi-desc">bez jedla</div></div>
+</div></div>
+
+<div class="card"><div class="card-title">P-L-W-F — prioritný rámec <span class="badge bx">akronym</span></div>
+<div class="g4">
+  <div class="gi gis"><div class="gi-title">P — Protection</div><div class="gi-desc">Ochrana / Prístrešok</div></div>
+  <div class="gi gis"><div class="gi-title">L — Location</div><div class="gi-desc">Poloha / Navigácia</div></div>
+  <div class="gi gis"><div class="gi-title">W — Water</div><div class="gi-desc">Voda</div></div>
+  <div class="gi gis"><div class="gi-title">F — Food</div><div class="gi-desc">Jedlo</div></div>
+</div>
+<div class="callout cw" style="margin-top:9px">Poradie nie je dogma — hypotermia posúva prístrešok pred vodu. Zranenie pred všetko ostatné.</div></div>
+
+<div class="card"><div class="card-title">Psychológia prežitia</div>
+<p class="body-text">Väčšina obetí zahynie nie kvôli nedostatku vody, ale kvôli psychickému zlyhaniu. Dehydratácia a únava vedú k otupeniu psychiky. Mentálna disciplína je rovnako dôležitá ako fyzické zručnosti.</p>
+<div class="callout co">Zachovaj pokoj. Zhodnoť situáciu. Vypracuj plán. Konej systematicky. Panika zabíja rýchlejšie ako prostredie.</div></div>
+
+<div class="card"><div class="card-title">KPZ — Krabička prežitia záchranná</div>
+<div class="tag-row">
+  <span class="tp tps">Termofólia</span><span class="tp tps">Kresadlo + zápalky</span><span class="tp tps">Oceľová vata</span>
+  <span class="tp tps">Nôž / pliešok</span><span class="tp tps">Tablety na vodu</span><span class="tp tps">Pevný lieh</span>
+  <span class="tp tps">Píšťalka</span><span class="tp tps">Zrkadlová fólia</span><span class="tp tps">Šnúra 5m</span>
+</div></div>
+</div>
+
+<div id="s-voda" class="section-content">
+<div class="card"><div class="card-title">Stupne dehydratácie</div>
+<div class="dehy-row"><span class="dehy-pct">1–2 %</span><span class="dehy-text">Malátnosť, sucho v ústach, bolesti hlavy, podráždenosť</span></div>
+<div class="dehy-row"><span class="dehy-pct">2–5 %</span><span class="dehy-text">Prvé príznaky smädu, znížená výkonnosť</span></div>
+<div class="dehy-row"><span class="dehy-pct">5 %</span><span class="dehy-text">Povlak na jazyku, páchnúci moč, zápcha, suchá pokožka</span></div>
+<div class="dehy-row"><span class="dehy-pct" style="color:#d43030">10 %</span><span class="dehy-text"><b>Kritický stav</b> — poruchy zraku, sluchu, mdloby, svalové kŕče. Nutný lekársky zákrok.</span></div>
+<div class="callout cw">Ak nemáš vodu — NEJEDZ! Trávenie vyžaduje vodu a urýchli dehydratáciu.</div></div>
+
+<div class="card"><div class="card-title">Postup úpravy vody <span class="badge bx">protokol</span></div>
+<div class="timeline">
+  <div class="tl-item"><div class="tl-left"><div class="tl-dot ds">1</div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">Sedimentácia</div><div class="tl-desc">Jama 2–3 m od zdroja pod úroveň hladiny. Voda presakuje a filtruje sa.</div></div></div>
+  <div class="tl-item"><div class="tl-left"><div class="tl-dot ds">2</div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">Mechanická filtrácia</div><div class="tl-desc">Komerčný filter (membránový/uhlíkový) alebo improvizovaný trojvrstvový.</div></div></div>
+  <div class="tl-item"><div class="tl-left"><div class="tl-dot ds">3</div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">Dezinfekcia</div><div class="tl-desc">Dezinfekčné tablety podľa návodu.</div></div></div>
+  <div class="tl-item"><div class="tl-left"><div class="tl-dot ds">4</div></div><div class="tl-content"><div class="tl-title">Prevarenie</div><div class="tl-desc">VŽDY prevariť — var likviduje baktérie. Čaj z ihličia = viac vitamínu C ako pomaranč.</div></div></div>
+</div>
+<div class="callout co">Žalúdok spracuje naraz max. 0,8 litra. Pi pravidelne v malých dávkach.</div></div>
+
+<div class="card"><div class="card-title">Improvizovaný filter — vrstvy (zhora nadol)</div>
+<div style="display:flex;flex-direction:column;gap:5px;margin-top:4px">
+  <div style="padding:7px 11px;background:var(--xbg);border-radius:5px;font-size:13px;color:#7ab0d4">1. Látka (predfilter)</div>
+  <div style="padding:7px 11px;background:#1a3a1a;border-radius:5px;font-size:13px;color:var(--s)">2. Drevené uhlie (kľúčová vrstva)</div>
+  <div style="padding:7px 11px;background:var(--sbg);border-radius:5px;font-size:13px;color:#7fcfa0">3. Piesok alebo jemný štrk</div>
+  <div style="padding:7px 11px;background:var(--sbg);border-radius:5px;font-size:13px;color:#7fcfa0">4. Čerstvá zelená tráva (spodok)</div>
+</div>
+<div class="callout cd">Po filtrácii improvizovaným filtrom vodu VŽDY prevariť!</div></div>
+</div>
+
+<div id="s-ohen" class="section-content">
+<div class="card"><div class="card-title">Tri zložky ohňa</div>
+<div class="g3">
+  <div class="gi gis"><div class="gi-title">Vzduch (O₂)</div><div class="gi-desc">Prístup kyslíka k palivú</div></div>
+  <div class="gi gis"><div class="gi-title">Teplo (iskra)</div><div class="gi-desc">Zdroj zapálenia</div></div>
+  <div class="gi gis"><div class="gi-title">Palivo (drevo)</div><div class="gi-desc">Podpal + zásobné drevo</div></div>
+</div>
+<div class="callout cw">Oheň je demaskujúci: svetelná žiara, dym, zvyšky po horení. Prioritne používaj varič. Otvorený oheň len ak je to nevyhnutné.</div></div>
+
+<div class="card"><div class="card-title">Spôsoby zapaľovania</div>
+<div class="accordion" onclick="acc(this)"><div class="acc-head">Kresadlo (Firesteel) <span class="acc-arrow">▼</span></div><div class="acc-body">Kresaj ostrou hranou noža o kresadlo. Ruku zapri o topánku, kresadlo ťahaj k sebe. Iskra dosahuje ~3 000 °C.</div></div>
+<div class="accordion" onclick="acc(this)"><div class="acc-head">Hypermangán + cukor 1:1 <span class="acc-arrow">▼</span></div><div class="acc-body">Len za suchého počasia. V jamke v suchom dreve. Tyčkou zo suchého tvrdého dreva silno krúživým pohybom.</div></div>
+<div class="accordion" onclick="acc(this)"><div class="acc-head">Elektrická iskra <span class="acc-arrow">▼</span></div><div class="acc-body">Batéria + káble. Oceľová vata — tlí takmer okamžite po vyskratovaní. Zdroj: batéria mobilu, rádiostanice.</div></div>
+<div class="accordion" onclick="acc(this)"><div class="acc-head">Ohňový luk / pluh <span class="acc-arrow">▼</span></div><div class="acc-body">Najstarší, najnáročnejší. Podkladová doska z mäkkého dreva, tyčka z tvrdého. Jamka s výrezom V. Trenie = uhlíky = oheň.</div></div>
+<div class="accordion" onclick="acc(this)"><div class="acc-head">Šošovka a slnko <span class="acc-arrow">▼</span></div><div class="acc-body">Ďalekohľad, okuliare, optika — koncentrácia slnečných lúčov. Podmienka: slnečný deň.</div></div></div>
+
+<div class="card"><div class="card-title">Typy ohnísk <span class="badge bx">taktické použitie</span></div>
+<div class="g2">
+  <div class="gi gis"><div class="gi-title">Dakota fire hole</div><div class="gi-desc">Dve jamy + tunel. Ideálne maskovanie, odolný voči vetru. Nevýhoda: vietor od ohniska ho zhasne.</div></div>
+  <div class="gi gis"><div class="gi-title">Oheň v klade</div><div class="gi-desc">Dlho horiaci. Klady ako podklad aj vrch. Záseky pre lepšie horenie.</div></div>
+  <div class="gi gis"><div class="gi-title">Ruská sviečka</div><div class="gi-desc">Ideálne na varenie. Štiepaná klada 30cm×20cm. Dlho horí, neprikladá sa.</div></div>
+  <div class="gi gis"><div class="gi-title">Signálny oheň</div><div class="gi-desc">Tri ohne v trojuholníku, 15–23m od seba. Mokré lístie = hustý dym.</div></div>
+</div></div>
+</div>
+
+<div id="s-prist" class="section-content">
+<div class="card"><div class="card-title">Požiadavky na prístrešok</div>
+<ul class="bl">
+  <li>Ochrana pred nepriateľským pozorovaním a nepriazňou počasia</li>
+  <li>Dostatočná veľkosť na odpočinok a prípravu stravy</li>
+  <li>Izolácia od zeme — min. 20 cm vysoká výstelka</li>
+  <li>Možnosť signalizácie ak je to potrebné</li>
+</ul>
+<div class="callout co">Výber miesta: ~1 hod. | Stavba: ~1 hod. Začni včas kým máš svetlo a energiu.</div></div>
+
+<div class="card"><div class="card-title">Čoho sa vyvarovať pri výbere miesta</div>
+<div class="callout cd">Nezakladaj v záplavových oblastiach, na úpätí hôr, v oblastiach lavín. Vyhni sa miestam blízko vodných tokov.</div>
+<ul class="bl">
+  <li>Miesto vyhrievané ranným slnkom je výhodné</li>
+  <li>Zisti prevládajúci smer vetra pred stavbou</li>
+  <li>Ak treba oheň: Dakota fire hole + odrazová stena</li>
+  <li>Ak je to možné: dvojitá stena prístrešku</li>
+  <li>Izoluj sa od zeme min. 20cm — zem ochladzuje rýchlejšie ako vzduch</li>
+</ul></div>
+
+<div class="card"><div class="card-title">Zimný prístrešok — dôležitý detail</div>
+<p class="body-text">V predsieni stanu alebo zimného prístrešku vykopaj schodík. Studený vzduch je ťažší a klesá — schodík ho zadrží v predsieni a vnútro zostáva teplejšie.</p>
+<div class="callout cw">Vlhký materiál pri tele spôsobuje hypotermiu rýchlejšie ako samotná nízka teplota. Výstelku VŽDY riadne vypni.</div></div>
+</div>
+
+<div id="s-navi" class="section-content">
+<div class="card"><div class="card-title">Micro vs. Macro navigácia</div>
+<div class="g2">
+  <div class="gi gis"><div class="gi-title">MIKRO</div><div class="gi-desc">Dohľadávanie, džungľa. Kľúč: azimut, krokovanie, vrstevnice.</div></div>
+  <div class="gi gis"><div class="gi-title">MAKRO</div><div class="gi-desc">Výrazné terénne prvky — kopce, rieky, osvetlené dediny. Vyvýšené pozorovacie miesta.</div></div>
+</div></div>
+
+<div class="card"><div class="card-title">Azimut a spätný azimut</div>
+<p class="body-text">Azimut = uhol v stupňoch z bodu A do bodu B voči severu.</p>
+<div style="background:var(--bg3);border-radius:var(--rads);padding:11px;margin-top:8px;border:1px solid var(--border)">
+  <div style="font-family:monospace;font-size:13px;color:var(--s)">Azimut &lt; 180° → +180°</div>
+  <div style="font-family:monospace;font-size:13px;color:var(--s);margin-top:4px">Azimut &gt; 180° → -180°</div>
+</div>
+<div class="callout co">Nepochoduj s kompasom stále pred tvárou. Urči bod vopred, odlož kompas, dôjdi k bodu. Opakuj.</div></div>
+
+<div class="card"><div class="card-title">MGRS — Military Grid Reference System <span class="badge bx">akronym</span></div>
+<div style="background:#111;border-radius:var(--rads);padding:12px;margin-top:7px;border:1px solid var(--border)">
+  <div style="font-family:monospace;font-size:14px;color:var(--s);letter-spacing:1px">33U VQ 4275 1630</div>
+  <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px">
+    <span style="font-size:11px;color:#4a7a4a;background:#0c1f0c;padding:2px 8px;border-radius:10px">33U = GZD pásmo</span>
+    <span style="font-size:11px;color:#4a7a4a;background:#0c1f0c;padding:2px 8px;border-radius:10px">VQ = 100km štvorec</span>
+    <span style="font-size:11px;color:#4a7a4a;background:#0c1f0c;padding:2px 8px;border-radius:10px">4275 = easting</span>
+    <span style="font-size:11px;color:#4a7a4a;background:#0c1f0c;padding:2px 8px;border-radius:10px">1630 = northing</span>
+  </div>
+</div></div>
+
+<div class="card"><div class="card-title">Určenie svetových strán — prírodné metódy</div>
+<div class="accordion" onclick="acc(this)"><div class="acc-head">Hodinky a slnko <span class="acc-arrow">▼</span></div><div class="acc-body">Hodinky vodorovne. Malú ručičku namier na slnko. Os uhla medzi hodinovou ručičkou a 12:00 (13:00 letný čas) = JUH. Dopoludnia: v smere hod. ručičiek. Poobede: v protismere.</div></div>
+<div class="accordion" onclick="acc(this)"><div class="acc-head">Polárka <span class="acc-arrow">▼</span></div><div class="acc-body">Najjasnejšia hviezda Malého voza. Odchýlená od severného pólu len o 1°. Predlž vzdialenosť β-α Veľkého voza × 5. Spusti kolmicu nadol = SEVER.</div></div>
+<div class="accordion" onclick="acc(this)"><div class="acc-head">Prírodné znaky <span class="acc-arrow">▼</span></div><div class="acc-body">Mach na severnej strane stromu. Mraveniská na juhu. Sneh ostáva dlhšie na severných svahoch. Dlhšie vetvy osamelých stromov na juhu. Slnečnica sa otáča za slnkom.</div></div></div>
+
+<div class="card"><div class="card-title">Pohyb v teréne — taktické zásady</div>
+<ul class="bl">
+  <li>Pohyb = najväčšie riziko prezradenia</li>
+  <li>Po 15 min.: SECHALT — kontrola obuvi, výstroje, okolia</li>
+  <li>Pohybuj sa POD horizontom, nie po ňom</li>
+  <li>Každých 300–400m: RLY bod (zhromaždisko)</li>
+  <li>Max. skupina 2–3 osoby. Komunikácia: ručné signály.</li>
+  <li>Ideálny čas presunu: 03:00–04:00, 50–100m od okraja lesa</li>
+  <li>1× za 24 hod.: kontrola a ošetrenie chodidiel</li>
+</ul></div>
+</div>
+
+<div id="s-test" class="section-content">
+  <div id="quiz-s"></div>
+</div>
+</div>
+
+<!-- EVASION MODULE -->
+<div id="pg-e" class="module-page">
+<div class="sec-tabs">
+  <button class="sec-tab active" onclick="showSec('e','def')">Definície & PR</button>
+  <button class="sec-tab" onclick="showSec('e','fazy')">Fázy úniku</button>
+  <button class="sec-tab" onclick="showSec('e','presun')">Presun & OCOKA</button>
+  <button class="sec-tab" onclick="showSec('e','dok')">SPINS/EPA/ISOPREP</button>
+  <button class="sec-tab" onclick="showSec('e','rv')">RV / DAR</button>
+  <button class="sec-tab" onclick="showSec('e','test');initQuiz('e')">TEST</button>
+</div>
+
+<div id="e-def" class="section-content active">
+<div class="card"><div class="card-title">E&R — Evasion and Recovery <span class="badge be">definícia</span></div>
+<p class="body-text">Proces záchrany osôb násilne odlúčených od vlastnej jednotky (IMDC) v bojovej zóne s cieľom úspešného návratu. Unikajúca osoba má štatút bojovníka — až do zajatia nepriateľom.</p>
+<div class="callout cd">Najhorší deň úniku > najlepší deň v zajatí. Priorita: NECHAŤ SA NECHYTIŤ.</div></div>
+
+<div class="card"><div class="card-title">METHANE hlásenie <span class="badge br">povinný protokol</span></div>
+<div style="display:flex;flex-direction:column;gap:5px;margin-top:4px">
+  <div class="doc-row"><span class="doc-lbl" style="color:var(--e)">M</span><span class="doc-desc">Volací znak hlásiacej osoby</span></div>
+  <div class="doc-row"><span class="doc-lbl" style="color:var(--e)">E</span><span class="doc-desc">GRID — súradnice alebo popis miesta incidentu</span></div>
+  <div class="doc-row"><span class="doc-lbl" style="color:var(--e)">T</span><span class="doc-desc">Čas (HHHHDDMMMRRRR) a charakter incidentu</span></div>
+  <div class="doc-row"><span class="doc-lbl" style="color:var(--e)">H</span><span class="doc-desc">Ohrozenia v priestore</span></div>
+  <div class="doc-row"><span class="doc-lbl" style="color:var(--e)">A</span><span class="doc-desc">Prístupy / priestor nadviazania dotyku s vlastnou jednotkou</span></div>
+  <div class="doc-row"><span class="doc-lbl" style="color:var(--e)">N</span><span class="doc-desc">Počet zranených a charakter zranenia</span></div>
+  <div class="doc-row"><span class="doc-lbl" style="color:var(--e)">E</span><span class="doc-desc">Nutné prostriedky + dostupné prostriedky na mieste</span></div>
+</div></div>
+
+<div class="card"><div class="card-title">Metódy PR <span class="badge bx">akronymy</span></div>
+<div class="accordion" onclick="acc(this)"><div class="acc-head">SAR — Search and Rescue <span class="acc-arrow">▼</span></div><div class="acc-body">Pátranie a záchrana. Štandardná záchranná operácia bez priameho kontaktu s nepriateľom.</div></div>
+<div class="accordion" onclick="acc(this)"><div class="acc-head">CSAR — Combat Search and Rescue <span class="acc-arrow">▼</span></div><div class="acc-body">Bojové pátranie a záchrana v prostredí priameho ohrozenia. Vyžaduje leteckú, pozemná aj špeciálnu podporu.</div></div>
+<div class="accordion" onclick="acc(this)"><div class="acc-head">CR — Combat Recovery <span class="acc-arrow">▼</span></div><div class="acc-body">Bojové vyzdvihnutie — priama akcia v kontaktnej zóne.</div></div>
+<div class="accordion" onclick="acc(this)"><div class="acc-head">NAR — Non-conventional Assisted Recovery <span class="acc-arrow">▼</span></div><div class="acc-body">Netradičná asistovaná záchrana — cez miestnych agentov, dôveryhodné osoby alebo špeciálne sily za líniou nepriateľa.</div></div>
+<div class="accordion" onclick="acc(this)"><div class="acc-head">HRO — Hostage Release Operation <span class="acc-arrow">▼</span></div><div class="acc-body">Operácia na oslobodenie rukojemníkov. Vyžaduje špeciálne sily a plánovanie na úrovni JFC/JPRC.</div></div></div>
+</div>
+
+<div id="e-fazy" class="section-content">
+<div class="card"><div class="card-title">5 fáz úniku</div>
+<div class="timeline">
+  <div class="tl-item"><div class="tl-left"><div class="tl-dot de">1</div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">Okamžité opatrenia (ICOA)</div><div class="tl-desc">Prežiť incident. 1. pomoc. Grab bag. Zničenie citlivého materiálu. Zametanie stôp. Zabezpečiť RAS. Podať METHANE hlásenie.</div></div></div>
+  <div class="tl-item"><div class="tl-left"><div class="tl-dot de">2</div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">Prvotný pohyb</div><div class="tl-desc">Aplikácia maskovania. Sanitácia utajovaných skutočností. Taktický presun (SLLS) do Hole Up. RLY každých 300–400m.</div></div></div>
+  <div class="tl-item"><div class="tl-left"><div class="tl-dot de">3</div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">Hole Up — úkryt</div><div class="tl-desc">Vyvýšené, skryté miesto, viaceré únikové smery. Spojenie, ošetrenie, poloha na mape, revízia EPA. Vždy pripravený opustiť.</div></div></div>
+  <div class="tl-item"><div class="tl-left"><div class="tl-dot de">4</div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">Presun k Pick Up / DAR</div><div class="tl-desc">Pohyb podľa EPA smerom k DAR/RV. Zvážiť kedy opustiť Hole Up. Vyhýbať sa rizikovým oblastiam.</div></div></div>
+  <div class="tl-item"><div class="tl-left"><div class="tl-dot de">5</div></div><div class="tl-content"><div class="tl-title">Vyzdvihnutie (Extraction)</div><div class="tl-desc">Dosiahnuť DAR/SAFR. Signalizovať. Autentifikácia (ISOPREP, PR kódy). Zaujať NTP. Riadiť sa pokynmi RF.</div></div></div>
+</div></div>
+
+<div class="card"><div class="card-title">EPA do 24 hodín od ETA <span class="badge br">časový limit</span></div>
+<ul class="bl">
+  <li>Zabezpečiť RAS pri mieste incidentu</li>
+  <li>Zaujatie bezpečného miesta — zhodnotenie situácie</li>
+  <li>Sanitácia utajovaných skutočností</li>
+  <li>Aplikácia osobného maskovania</li>
+  <li>Utajený presun do zhromaždiska pre únik (IEP)</li>
+  <li>Zhodnotenie situácie a revízia EPA</li>
+</ul>
+<div class="callout cw">EPA sa tvorí vopred — pred nasadením. Nie je to improvizácia na mieste.</div></div>
+</div>
+
+<div id="e-presun" class="section-content">
+<div class="card"><div class="card-title">OCOKA — analýza terénu <span class="badge bx">akronym</span></div>
+<div class="g2">
+  <div class="gi gie"><div class="gi-title">O — Observation</div><div class="gi-desc">Pozorovanie a palebné sektory. Kde ťa vidieť? Kde vidíš ty?</div></div>
+  <div class="gi gie"><div class="gi-title">C — Cover & Concealment</div><div class="gi-desc">Fyzické kryty a maskovacie polohy.</div></div>
+  <div class="gi gie"><div class="gi-title">O — Obstacles</div><div class="gi-desc">Rieky, hory, zástavba — čo kanalizuje pohyb?</div></div>
+  <div class="gi gie"><div class="gi-title">K — Key Terrain</div><div class="gi-desc">Kopce, mosty, priechody — strategicky dôležité miesta.</div></div>
+  <div class="gi gie" style="grid-column:1/-1"><div class="gi-title">A — Avenues of Approach</div><div class="gi-desc">Hlavné osi pohybu ENY aj tvojej. Kde hrozí kontakt a kde je únikový smer?</div></div>
+</div></div>
+
+<div class="card"><div class="card-title">Zásady utajenia počas pohybu</div>
+<ul class="bl">
+  <li><b style="color:var(--text)">Pohyb = najväčšie riziko prezradenia</b></li>
+  <li>Po 15 min.: SECHALT — kontrola obuvi, výstroje, okolia</li>
+  <li>Pohybuj sa POD horizontom, nie po ňom</li>
+  <li>SLLS — zastaň, pozoruj, načúvaj, vnímaj pachy</li>
+  <li>Technika háčika — zmeny smeru mätú sledovateľa aj psy</li>
+  <li>Neprezraďuj stopy: odpad, výkaly, pošliapané kríky</li>
+  <li>Prekračovanie ciest: zaľahni, odpozoruj, prebehnúť kolmo</li>
+  <li>Koľaje/trate = výborná orientácia, ale VYSOKÁ šanca chytenia</li>
+</ul>
+<div class="callout co">Ideálny čas presunu: 03:00–04:00. 50–100m od okraja lesa. Paprika ani korenie na psy NEFUNGUJÚ.</div></div>
+</div>
+
+<div id="e-dok" class="section-content">
+<div class="card"><div class="card-title">SPINS — Special Instructions <span class="badge bx">základný dokument</span></div>
+<p class="body-text">Vydáva JPRCC pre danú AOR. Zostáva platný počas celej operácie. Vychádza z OPLAN Annex V alebo OPORD.</p>
+<div class="accordion" onclick="acc(this)"><div class="acc-head">Typy SPINS <span class="acc-arrow">▼</span></div><div class="acc-body"><b>Baseline SPINS</b> — dlhodobé inštrukcie pre rôzne typy operácií.<br><b>Týždenné SPINS</b> — PR kódy: farba, slovo, číslo, DURESS WORD.<br><b>Denné ATO</b> — Air Tasking Order.</div></div>
+<div class="accordion" onclick="acc(this)"><div class="acc-head">PR kódy týždňa <span class="acc-arrow">▼</span></div><div class="acc-body"><b>PR WORD</b> — slovo týždňa, overenie celým slovom alebo písmenom v poradí.<br><b>PR LETTER</b> — písmeno, zakódované v PLS správe.<br><b>PR NUMBER</b> — sčítanie, odčítanie, násobenie.<br><b>PR COLOR</b> — farba týždňa.<br><b>DURESS WORD</b> — nátlakové slovo: varovanie že ISOP vysiela pod nátlakom.</div></div></div>
+
+<div class="card"><div class="card-title">SARNEG — kódovanie v nezabezpečenej sieti</div>
+<p class="body-text">10-miestne slovo bez opakovania písmen. Každé písmeno = číslica 0–9.</p>
+<div class="sarneg-grid">
+  <div class="snc"><div class="snl">H</div><div class="snn">= 0</div></div>
+  <div class="snc"><div class="snl">O</div><div class="snn">= 1</div></div>
+  <div class="snc"><div class="snl">C</div><div class="snn">= 2</div></div>
+  <div class="snc"><div class="snl">K</div><div class="snn">= 3</div></div>
+  <div class="snc"><div class="snl">E</div><div class="snn">= 4</div></div>
+  <div class="snc"><div class="snl">Y</div><div class="snn">= 5</div></div>
+  <div class="snc"><div class="snl">S</div><div class="snn">= 6</div></div>
+  <div class="snc"><div class="snl">T</div><div class="snn">= 7</div></div>
+  <div class="snc"><div class="snl">A</div><div class="snn">= 8</div></div>
+  <div class="snc"><div class="snl">R</div><div class="snn">= 9</div></div>
+</div>
+<div style="background:var(--bg3);border-radius:var(--rads);padding:10px;margin-top:8px;border:1px solid var(--border)">
+  <div style="font-family:monospace;font-size:13px;color:var(--text2)">GRID: 54 7961 01 3698</div>
+  <div style="font-family:monospace;font-size:14px;color:var(--s);margin-top:4px">YE TRS0 HO KSRA</div>
+</div></div>
+
+<div class="card"><div class="card-title">SARDOT — Search And Rescue Dot</div>
+<p class="body-text">Vopred dohodnutý, pomenovaný bod v teréne zo SPINS. ISOP hlási polohu ako azimut a vzdialenosť k SARDOT — cez neutajovanú sieť, bez GPS súradníc.</p>
+<div class="callout co">Príklady kódových mien: WHOOPER, ARES, POSEIDON, ZEUS. Každý má definovanú polohu v SPINS.</div></div>
+</div>
+
+<div id="e-rv" class="section-content">
+<div class="card"><div class="card-title">RV (Rendezvous) systém</div>
+<div class="g2">
+  <div class="gi gie"><div class="gi-title">Rally Point</div><div class="gi-desc">Okamžitý. Každých 300–400m počas presunu.</div></div>
+  <div class="gi gie"><div class="gi-title">2 hod. RV</div><div class="gi-desc">Po kontakte s ENY. Otvorený 2 hod. Aktualizuje sa každých 30–60 min. Jeden otvorený, predchádzajúci zatvorený.</div></div>
+  <div class="gi gie"><div class="gi-title">24 hod. RV</div><div class="gi-desc">Výrazný bod na mape na trase. Otvorený 24 hod. od kontaktu.</div></div>
+  <div class="gi gie"><div class="gi-title">War RV</div><div class="gi-desc">Cieľový bod celého úniku. Bezpečný úkryt/dom na rozhraní priateľského územia.</div></div>
+</div></div>
+
+<div class="card"><div class="card-title">DAR / SAFR <span class="badge bx">akronymy</span></div>
+<p class="body-text"><b style="color:var(--text)">DAR (Designated Area of Recovery)</b> a <b style="color:var(--text)">SAFR (Selected Area for Recovery)</b> — priestory vopred určené zo SPINS/EPA pre vyzdvihnutie ISOP s minimálnym rizikom. Vyberajú sa podľa bezpečnostnej situácie a terénu.</p>
+<div class="callout ci">Ďalšie úlohy DAR/SAFR: spojenie po rozprášení, kontakt s agentom, zásobenie, podanie správ HQ.</div></div>
+
+<div class="card"><div class="card-title">Príklad DAR bodov — Extended Evasion</div>
+<div style="background:var(--bg3);border-radius:var(--rads);padding:11px;border:1px solid var(--border)">
+  <div class="rs-row"><span class="rs-who">DAR 1</span><span class="rs-text">Deň 1 · 32WDB 57104 75502</span></div>
+  <div class="rs-row"><span class="rs-who">DAR 2</span><span class="rs-text">Deň 3 · 32WDB 52973 51664 · East of height 1015</span></div>
+  <div class="rs-row"><span class="rs-who">DAR 3</span><span class="rs-text">Deň 6 · Southern end of lake 680</span></div>
+  <div class="rs-row"><span class="rs-who">DAR 6</span><span class="rs-text">Deň 15 · Northern end of lake</span></div>
+  <div class="rs-row" style="border-top:1px solid var(--eb)"><span class="rs-who" style="color:var(--e)">WAR RV</span><span class="rs-text" style="color:var(--e)">33WWS 63173 35967 · City Hall</span></div>
+</div></div>
+</div>
+
+<div id="e-test" class="section-content">
+  <div id="quiz-e"></div>
+</div>
+</div>
+
+<!-- RESISTANCE MODULE -->
+<div id="pg-r" class="module-page">
+<div class="sec-tabs">
+  <button class="sec-tab active" onclick="showSec('r','zak')">Základy & typy</button>
+  <button class="sec-tab" onclick="showSec('r','fazy')">Fázy zadržania</button>
+  <button class="sec-tab" onclick="showSec('r','cac')">CAC & R2I</button>
+  <button class="sec-tab" onclick="showSec('r','sem')">Semafor</button>
+  <button class="sec-tab" onclick="showSec('r','zk')">Ženevská konv.</button>
+  <button class="sec-tab" onclick="showSec('r','test');initQuiz('r')">TEST</button>
+</div>
+
+<div id="r-zak" class="section-content active">
+<div class="card"><div class="card-title">Kľúčové pojmy <span class="badge bx">akronymy</span></div>
+<div class="g2">
+  <div class="gi gir"><div class="gi-title">CAC</div><div class="gi-desc">Conduct After Capture — správanie počas násilného zadržania</div></div>
+  <div class="gi gir"><div class="gi-title">R2I</div><div class="gi-desc">Resistance to Interrogation — odolávanie výsluchom</div></div>
+  <div class="gi gir"><div class="gi-title">HT</div><div class="gi-desc">Holder/Hostage Taker — zadržiavateľ</div></div>
+  <div class="gi gir"><div class="gi-title">POW</div><div class="gi-desc">Prisoner of War — vojnový zajatec chránený ŽK III</div></div>
+</div></div>
+
+<div class="card"><div class="card-title">Typy zadržania</div>
+<div class="g3">
+  <div class="gi gir"><div class="gi-title">POW</div><div class="gi-desc">Vojnový zajatec. Chránený ŽK III.</div></div>
+  <div class="gi gir"><div class="gi-title">Detainee</div><div class="gi-desc">Zadržaný bez formálneho POW statusu.</div></div>
+  <div class="gi gir"><div class="gi-title">Hostage</div><div class="gi-desc">Rukojemník — kriminálny alebo politický motív.</div></div>
+</div></div>
+
+<div class="card"><div class="card-title">Ciele zadržaného počas CAC</div>
+<ul class="bl">
+  <li><b style="color:var(--text)">Prežiť so cťou</b> — primárny cieľ za každých okolností</li>
+  <li>Odolať výsluchu — techniky vrstiev a semafora</li>
+  <li>Zbierať informácie o prostredí a HT</li>
+  <li>Sledovať čas a priestor — orientácia, plánovanie úteku</li>
+  <li>Zachovávať psychickú odolnosť — vlastný vnútorný režim</li>
+</ul>
+<div class="callout cw">Štokholmský syndróm = emocionálna väzba k páchateľovi. Taktický vzťah s HT áno — citová závislosť NIE.</div></div>
+</div>
+
+<div id="r-fazy" class="section-content">
+<div class="card"><div class="card-title">4 fázy zadržania</div>
+<div class="timeline">
+  <div class="tl-item"><div class="tl-left"><div class="tl-dot dr">1</div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">Úvodné zadržanie <span style="font-size:10px;background:var(--rbg);color:var(--r);padding:1px 6px;border-radius:8px;margin-left:4px;border:1px solid var(--rb)">70% úmrtí</span></div><div class="tl-desc">Najnebezpečnejšia fáza. Situácia nie je ovplyvniteľná tebou. Správaj sa pokojne, zbieraj informácie počas spútavania.</div></div></div>
+  <div class="tl-item"><div class="tl-left"><div class="tl-dot dr">2</div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">Transport / Presun</div><div class="tl-desc">Nepohodlné podmienky, etapové presuny. Sleduj: smer, čas jazdy, zvuky, zápachy, sklony. Tieto info sú cenné pri debriefingu.</div></div></div>
+  <div class="tl-item"><div class="tl-left"><div class="tl-dot dr">3</div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">Zadržiavanie</div><div class="tl-desc">Niekoľko sekúnd až niekoľko rokov. HT vytvára psychický tlak a režim. Tvojou úlohou je zachovať duševnú odolnosť.</div></div></div>
+  <div class="tl-item"><div class="tl-left"><div class="tl-dot dr">4</div></div><div class="tl-content"><div class="tl-title">Prepustenie / Oslobodenie / Útek</div><div class="tl-desc">Stále VYSOKORIZIKOVÉ. Záchranná akcia je chaotická. Zaujmi NTP. Po oslobodení: ďalší únik, prežitie, vyhľadanie pomoci.</div></div></div>
+</div>
+<div class="callout cd">Úvodné zadržanie: 70% úmrtí v tejto fáze. Nevyvolávaj konfrontáciu. Správaj sa pokojne a predvídateľne.</div></div>
+</div>
+
+<div id="r-cac" class="section-content">
+<div class="card"><div class="card-title">CAC vs. R2I</div>
+<div class="g2">
+  <div class="gi gir"><div class="gi-title">CAC</div><div class="gi-desc">Celkové správanie počas zadržania. Vyšetrovacia fáza (individuálne výsluchy) + spoločná fáza (skupinová dynamika).</div></div>
+  <div class="gi gix"><div class="gi-title">R2I</div><div class="gi-desc">Špecificky odolávanie výsluchom. Techniky, psychologický tlak, verbálna a neverbálna komunikácia.</div></div>
+</div></div>
+
+<div class="card"><div class="card-title">Typy výsluchu</div>
+<div class="accordion" onclick="acc(this)"><div class="acc-head">Priateľský <span class="acc-arrow">▼</span></div><div class="acc-body">Zdanlivá podpora a porozumenie. Cieľ: vybudovať dôveru a získať informácie bez nátlaku.</div></div>
+<div class="accordion" onclick="acc(this)"><div class="acc-head">Logický <span class="acc-arrow">▼</span></div><div class="acc-body">Racionálne argumenty, logická dôslednosť. Tlak na rozum, nie emócie.</div></div>
+<div class="accordion" onclick="acc(this)"><div class="acc-head">Cynický <span class="acc-arrow">▼</span></div><div class="acc-body">Pohŕdanie, zosmiešňovanie. Psychologický tlak na sebavedomie a identitu.</div></div>
+<div class="accordion" onclick="acc(this)"><div class="acc-head">TQ — technický výsluch <span class="acc-arrow">▼</span></div><div class="acc-body">Špeciálne techniky — stres polohy, spánková deprivácia, senzorika.</div></div>
+<div class="accordion" onclick="acc(this)"><div class="acc-head">Kombinácia / ostrý <span class="acc-arrow">▼</span></div><div class="acc-body">Náhly prechod z priateľského na ostrý. Najefektívnejšia technika. Na túto zmenu sa nedá bez výcviku pripraviť.</div></div>
+<div class="callout cw">Kombinácia typov je zámerná destabilizácia. Tvoja reakcia: zachovaj rovnováhu, nerob ústupky pod tlakom.</div></div>
+
+<div class="card"><div class="card-title">Vyhlásenia (video, audio, písomné)</div>
+<p class="body-text">Slúžia ako dôkaz života a propagandistický nástroj. Ak máš možnosť vložiť čo najviac informácií o sebe — urob to. Ak nie — prečítaj len to čo ti HT dali.</p></div>
+</div>
+
+<div id="r-sem" class="section-content">
+<div class="card"><div class="card-title">Semafor informácií <span class="badge br">kľúčová technika</span></div>
+<div class="sem-row semR"><div class="sem-dot"></div><div><div class="sem-title">ČERVENÁ — STOP. Nikdy neprezradiť.</div><div class="sem-desc">Utajované skutočnosti, kódy, šifry, DURESS WORD, PR kódy, ISOPREP čísla, taktické plány, frekvencie, EPA.</div></div></div>
+<div class="sem-row semO"><div class="sem-dot"></div><div><div class="sem-title">ORANŽOVÁ — Opatrne a postupne.</div><div class="sem-desc">Rodina, všeobecné informácie o práci, bezpečnostné postupy na všeobecnej úrovni.</div></div></div>
+<div class="sem-row semG"><div class="sem-dot"></div><div><div class="sem-title">ZELENÁ — Možno vydávať.</div><div class="sem-desc">Počasie, zázemie, bývanie, šport, oblečenie — bežné verejné informácie bez taktickej hodnoty.</div></div></div></div>
+
+<div class="card"><div class="card-title">4 kroky správnej odpovede pri výsluchu</div>
+<div class="timeline">
+  <div class="tl-item"><div class="tl-left"><div class="tl-dot dr">1</div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">Vypočuť</div><div class="tl-desc">Celú otázku, bez prerušenia. Nerob unáhlené závery.</div></div></div>
+  <div class="tl-item"><div class="tl-left"><div class="tl-dot dr">2</div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">Analyzovať</div><div class="tl-desc">Čo presne chce HT vedieť? Akú farbu semafora má odpoveď?</div></div></div>
+  <div class="tl-item"><div class="tl-left"><div class="tl-dot dr">3</div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">Odpovedať</div><div class="tl-desc">Pomaly, premyslene. Vydaj iba vrstvu ktorú musíš. Riaď sa semaforom.</div></div></div>
+  <div class="tl-item"><div class="tl-left"><div class="tl-dot dr">4</div></div><div class="tl-content"><div class="tl-title">Vrstva po vrstve</div><div class="tl-desc">Nikdy neodkrývaj hlbšiu vrstvu ak to situácia nevyžaduje.</div></div></div>
+</div>
+<div class="callout cd">Nikdy: opravovať sa počas odpovede. Odpovedať príliš rýchlo. Odkrývať hlbšie vrstvy skôr ako musíš.</div></div>
+</div>
+
+<div id="r-zk" class="section-content">
+<div class="card"><div class="card-title">ŽK III — Ženevská konvencia III (1949) <span class="badge bx">medzinárodné právo</span></div>
+<p class="body-text">Prijatá 12. augusta 1949, platnosť od 21. 10. 1950. Vzťahuje sa na všetky prípady vyhlásenej vojny alebo ozbrojeného konfliktu — aj keď ho jedna strana neuznáva.</p>
+<div class="callout ci">Čl. 3 platí aj pri ozbrojenom konflikte bez medzinárodného rázu (občianska vojna). Zakazuje neľudské zaobchádzanie.</div></div>
+
+<div class="card"><div class="card-title">Big Four — čl. 17 ŽK III <span class="badge br">maximálna povinnosť</span></div>
+<p class="body-text">POW je povinný uviesť LEN tieto štyri údaje. Nič viac nemusí poskytnúť.</p>
+<div class="b4">
+  <div class="b4i"><div class="b4n">01</div><div class="b4v">Meno</div></div>
+  <div class="b4i"><div class="b4n">02</div><div class="b4v">Hodnosť</div></div>
+  <div class="b4i"><div class="b4n">03</div><div class="b4v">Dátum nar.</div></div>
+  <div class="b4i"><div class="b4n">04</div><div class="b4v">Č. evidencie</div></div>
+</div>
+<div class="callout cd">Mučenie na získanie ďalších informácií je vojnový zločin. Neposkytnúť nič nad Big Four je zákonné právo POW.</div></div>
+
+<div class="card"><div class="card-title">Kľúčové články ŽK III</div>
+<div class="accordion" onclick="acc(this)"><div class="acc-head">Čl. 13, 14, 15, 16 — Všeobecná ochrana <span class="acc-arrow">▼</span></div><div class="acc-body">Ľudské zaobchádzanie a zákaz represálií (čl. 13). Rešpektovanie osobnosti VZ (čl. 14). Zaopatrenie a ošetrenie (čl. 15). Rovné zaobchádzanie bez diskriminácie (čl. 16).</div></div>
+<div class="accordion" onclick="acc(this)"><div class="acc-head">Čl. 25, 26, 27 — Ubytovanie a stravovanie <span class="acc-arrow">▼</span></div><div class="acc-body">Ubytovanie porovnateľné s podmienkami vlastných vojsk väzniacej mocnosti. Stravovanie dostatočné na udržanie zdravia a schopnosti pracovať.</div></div>
+<div class="accordion" onclick="acc(this)"><div class="acc-head">Čl. 70, 71 — Komunikácia s vonkajším svetom <span class="acc-arrow">▼</span></div><div class="acc-body">POW musí mať čo najskôr možnosť informovať rodinu o zajatí. Aspoň dve listy a štyri pohľadnice mesačne. Cenzúra povolená, systematické zadržiavanie pošty nie.</div></div>
+<div class="accordion" onclick="acc(this)"><div class="acc-head">Čl. 118 — Prepustenie po skončení nepriateľstva <span class="acc-arrow">▼</span></div><div class="acc-body">Okamžité prepustenie a repatriácia všetkých POW po ukončení aktívnych nepriateľstiev.</div></div></div>
+</div>
+
+<div id="r-test" class="section-content">
+  <div id="quiz-r"></div>
+</div>
+</div>
+
+<!-- EXTRACTION MODULE -->
+<div id="pg-x" class="module-page">
+<div class="sec-tabs">
+  <button class="sec-tab active" onclick="showSec('x','spo')">Spojenie</button>
+  <button class="sec-tab" onclick="showSec('x','kod')">Kódovanie</button>
+  <button class="sec-tab" onclick="showSec('x','sig')">Signalizácia</button>
+  <button class="sec-tab" onclick="showSec('x','ntp')">NTP & Procedúra</button>
+  <button class="sec-tab" onclick="showSec('x','iso')">ISOPREP</button>
+  <button class="sec-tab" onclick="showSec('x','test');initQuiz('x')">TEST</button>
+</div>
+
+<div id="x-spo" class="section-content active">
+<div class="card"><div class="card-title">Dva základné režimy komunikácie</div>
+<div class="g2">
+  <div class="gi gis"><div class="gi-title">RADIO</div><div class="gi-desc">Rádiostanica, satelitný telefón (Iridium), GSM/PLS. Hlasová autentifikácia, kódovaný prenos polohy.</div></div>
+  <div class="gi gir"><div class="gi-title">NORDO</div><div class="gi-desc">No Radio — žiadne rádiové prostriedky. GTAS, RAS, vizuálna a akustická signalizácia.</div></div>
+</div>
+<div class="callout co">Prioritne využívaj RADIO. NORDO je záložný postup keď nemáš funkčné rádiové prostriedky.</div></div>
+
+<div class="card"><div class="card-title">Čo ISOP komunikuje RF cez RADIO</div>
+<ul class="bl">
+  <li>Autentifikácia — volací znak, overenie PR kódom</li>
+  <li>Poloha — cez SARNEG alebo SARDOT (nezabezpečená sieť)</li>
+  <li>Počet osôb — zakódovane cez SARNEG</li>
+  <li>Zdravotný stav — nezranený / zranený / typ</li>
+  <li>Detekcia ENY — prítomnosť, smer, vzdialenosť</li>
+  <li>Signalizačné prostriedky — aké máš k dispozícii</li>
+</ul></div>
+
+<div class="card"><div class="card-title">Príklad rádiového rozhovoru ISOP ↔ RF</div>
+<div class="radio-script">
+  <div class="rs-row"><span class="rs-who">RF:</span><span class="rs-text">Alpha 21 tu Magic 7, môžeš sa identifikovať?</span></div>
+  <div class="rs-row"><span class="rs-who">ISOP:</span><span class="rs-text">Potvrdzujem.</span></div>
+  <div class="rs-row"><span class="rs-who">RF:</span><span class="rs-text">Povedzte mi druhé písmeno hesla týždňa.</span></div>
+  <div class="rs-row"><span class="rs-who">ISOP:</span><span class="rs-text">ROGER. Lima. (heslo GLORY → 2. písmeno = L)</span></div>
+  <div class="rs-row"><span class="rs-who">RF:</span><span class="rs-text">Zadajte polohu. Počet osôb.</span></div>
+  <div class="rs-row"><span class="rs-who">ISOP:</span><span class="rs-text">125°, 54 km k SARDOT Whooper. 1 osoba.</span></div>
+  <div class="rs-row"><span class="rs-who">RF:</span><span class="rs-text">Zdravotný stav? Prítomnosť ENY?</span></div>
+  <div class="rs-row"><span class="rs-who">ISOP:</span><span class="rs-text">Nezranený. ENY negatívne. Mám zrkadlo, dym, VS-17 panel.</span></div>
+  <div class="rs-row"><span class="rs-who">RF:</span><span class="rs-text">Zostaň v kryte. Čakaj na vyzdvihnutie.</span></div>
+</div></div>
+</div>
+
+<div id="x-kod" class="section-content">
+<div class="card"><div class="card-title">SARNEG <span class="badge bs">akronym</span></div>
+<p class="body-text">Search And Rescue Numeric Encryption Grid. Zakódovanie čísel kódovacím slovom v nezabezpečenej sieti. 10 rôznych písmen — každé = číslica 0–9.</p>
+<div class="sarneg-grid">
+  <div class="snc"><div class="snl">H</div><div class="snn">0</div></div>
+  <div class="snc"><div class="snl">O</div><div class="snn">1</div></div>
+  <div class="snc"><div class="snl">C</div><div class="snn">2</div></div>
+  <div class="snc"><div class="snl">K</div><div class="snn">3</div></div>
+  <div class="snc"><div class="snl">E</div><div class="snn">4</div></div>
+  <div class="snc"><div class="snl">Y</div><div class="snn">5</div></div>
+  <div class="snc"><div class="snl">S</div><div class="snn">6</div></div>
+  <div class="snc"><div class="snl">T</div><div class="snn">7</div></div>
+  <div class="snc"><div class="snl">A</div><div class="snn">8</div></div>
+  <div class="snc"><div class="snl">R</div><div class="snn">9</div></div>
+</div></div>
+
+<div class="card"><div class="card-title">Autentifikačné kódy — Weekly SPINS</div>
+<div class="doc-row"><span class="doc-lbl" style="color:var(--s)">PR WORD</span><span class="doc-desc">Heslo týždňa. Príklad: GLORY. Overenie celým slovom alebo písmenom v poradí.</span></div>
+<div class="doc-row"><span class="doc-lbl" style="color:var(--s)">PR LETTER</span><span class="doc-desc">Písmeno týždňa. Zakódované v PLS správe.</span></div>
+<div class="doc-row"><span class="doc-lbl" style="color:var(--s)">PR NUMBER</span><span class="doc-desc">Číslo týždňa. Sčítanie, odčítanie, násobenie.</span></div>
+<div class="doc-row"><span class="doc-lbl" style="color:var(--s)">PR COLOR</span><span class="doc-desc">Farba týždňa. Príklad: WHITE.</span></div>
+<div class="doc-row"><span class="doc-lbl" style="color:var(--r)">DURESS WORD</span><span class="doc-desc">Nátlakové slovo. Príklad: KING. Varovanie že ISOP vysiela pod nátlakom.</span></div>
+<div class="callout cd">DURESS WORD = RF vie, že kontakt je kompromitovaný. Nepristúpi na komunikáciu, zmení kódy pre ostatné jednotky.</div></div>
+</div>
+
+<div id="x-sig" class="section-content">
+<div class="card"><div class="card-title">GTAS — Ground To Air Signals <span class="badge bs">NORDO</span></div>
+<ul class="bl">
+  <li>Rozmery: minimálne 5 × 5 m</li>
+  <li>Písmená: 6 m dlhé, 1 m široké</li>
+  <li>Kontrastné materiály voči podkladu (prírodné/umelé)</li>
+  <li>Tvar a smer udávajú SPINS</li>
+</ul>
+<div class="callout cd">Po vytvorení GTAS ihneď vyhľadaj kryt — viditeľné aj nepriateľovi!</div></div>
+
+<div class="card"><div class="card-title">RAS — Recovery Activation Signal <span class="badge bs">NORDO</span></div>
+<p class="body-text">Signál: "Som tu a som pripravený k záchrane." Umiestni pri mieste incidentu počas ICOA. Viditeľný v okruhu 360°, bezpečné miesto. Tvar a farbu udávajú SPINS.</p></div>
+
+<div class="card"><div class="card-title">Vizuálne signalizačné prostriedky</div>
+<div class="g2">
+  <div class="gi gix"><div class="gi-title">Signalizačné zrkadielko</div><div class="gi-desc">Dosah až 10 km. Zlyhá pri hmle, nízkej oblačnosti, osvetlení kabíny.</div></div>
+  <div class="gi gix"><div class="gi-title">VS-17 panel / Refl. vesta</div><div class="gi-desc">Oranžovo-červený panel viditeľný zo vzduchu. Sb = štandardná výbava.</div></div>
+  <div class="gi gix"><div class="gi-title">MS 2000 Strobe</div><div class="gi-desc">Aktívny stroboskop viditeľný cez NVG na km. Používaj takticky.</div></div>
+  <div class="gi gix"><div class="gi-title">GLO tape / IR Glint</div><div class="gi-desc">Pasívne — viditeľné len cez NVG. Nízka demaskácia. Ideálne nočné použitie.</div></div>
+  <div class="gi gix"><div class="gi-title">Dymovnica</div><div class="gi-desc">Farebný dym. Tri ohne v trojuholníku 15–23m od seba = správna forma signálneho ohňa.</div></div>
+  <div class="gi gix"><div class="gi-title">Termofólia</div><div class="gi-desc">Viditeľná zo vzduchu aj termovíziou ako tepelný odraz.</div></div>
+</div></div>
+</div>
+
+<div id="x-ntp" class="section-content">
+<div class="card"><div class="card-title">NTP — Non-Threatening Posture <span class="badge br">kritické</span></div>
+<div class="timeline">
+  <div class="tl-item"><div class="tl-left"><div class="tl-dot dx">1</div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">Zaist všetky zbrane</div><div class="tl-desc">Bezpečnostka ON. Zbrane uložiť do púzdier alebo odložiť na zem.</div></div></div>
+  <div class="tl-item"><div class="tl-left"><div class="tl-dot dx">2</div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">Zaujmi NTP polohu</div><div class="tl-desc">Chrbtom ku záchranným jednotkám. Ruky nad hlavou viditeľne.</div></div></div>
+  <div class="tl-item"><div class="tl-left"><div class="tl-dot dx">3</div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">ID card a prostriedok spojenia</div><div class="tl-desc">ID card viditeľne v jednej ruke. Rádio / prostriedok spojenia v druhej.</div></div></div>
+  <div class="tl-item"><div class="tl-left"><div class="tl-dot dx">4</div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">Čakaj na záchranný tím</div><div class="tl-desc">NEROZBIEHAJ SA bez výslovného pokynu. Riaď sa striktne pokynmi RF.</div></div></div>
+  <div class="tl-item"><div class="tl-left"><div class="tl-dot dx">5</div></div><div class="tl-content"><div class="tl-title">Pamätaj ISOPREP dáta a kódy</div><div class="tl-desc">Budeš overovaný. Správne odpovede = extrakcia. Nesprávne = odmietnutie.</div></div></div>
+</div>
+<div class="callout cd">Nikdy sa nerozbiehaj oproti záchrancom bez pokynu. Riziko priateľskej paľby je reálne.</div></div>
+
+<div class="card"><div class="card-title">Zhrnutie — 4 pravidlá extrakcie</div>
+<div class="g2">
+  <div class="gi gix"><div class="gi-title">Poznaj signály a heslá</div><div class="gi-desc">PR kódy zo SPINS, SARNEG slovo, SARDOT body.</div></div>
+  <div class="gi gix"><div class="gi-title">Správne vyplň ISOPREP</div><div class="gi-desc">Vyplniť pred nasadením. Pamätaj si autentifikačné číslo a výpovede.</div></div>
+  <div class="gi gix"><div class="gi-title">Riaď sa RF pokynmi</div><div class="gi-desc">Striktne. Žiadna improvizácia pri extrakcii.</div></div>
+  <div class="gi gix"><div class="gi-title">Neohrozuj seba ani RF</div><div class="gi-desc">NTP, bez zbraní, pokojne, predvídateľne.</div></div>
+</div></div>
+</div>
+
+<div id="x-iso" class="section-content">
+<div class="card"><div class="card-title">ISOPREP — Isolated Personnel Report</div>
+<p class="body-text">Základná dokumentácia pre identifikáciu a autentifikáciu ISOP záchrannou jednotkou. Vypĺňa sa pred nasadením. Uložená min. NATO CONFIDENTIAL. Vytiahnutá len pri PR incidente.</p></div>
+
+<div class="card"><div class="card-title">Sekcie ISOPREP</div>
+<div class="accordion" onclick="acc(this)"><div class="acc-head">Sekcia 1–3 — Osobné a výcvikové info <span class="acc-arrow">▼</span></div><div class="acc-body">Meno, hodnosť, číslo, dátum nar., krvná skupina, výška, váha, farba vlasov/očí, jazvy/tetovania, veľkosti uniformy. Typ SERE výcviku (A/B/C). Jazykové schopnosti.</div></div>
+<div class="accordion" onclick="acc(this)"><div class="acc-head">Sekcia 4 — Autentifikačné informácie (kritická!) <span class="acc-arrow">▼</span></div><div class="acc-body"><b>Autentifikačné výpovede (pol. 30–33):</b> 4 oznamovacie vety z osobnej minulosti — nemenné fakty. Z každej min. 4 otázky.<br><br><b>Autentifikačné číslo (pol. 34):</b> 4-miestne, sčítateľné/odčítateľné/násobiteľné. Nesmie: obsahovať nulu, opakovať číslice, ísť vzostupne ani zostupne, byť odvoditeľné z verejných údajov (dátum nar., pers. číslo).</div></div>
+<div class="accordion" onclick="acc(this)"><div class="acc-head">Sekcia 5–6 — Review a JPRC/PRCC <span class="acc-arrow">▼</span></div><div class="acc-body">Dátumy vyplnenia a revízie. JPRC/PRCC vypĺňa: dátum straty, záchrannej akcie, reintegrácie a prepustenia k jednotke.</div></div></div>
+
+<div class="card"><div class="card-title">Pravidlá vyplňovania ISOPREP</div>
+<ul class="bl">
+  <li>Vyplňovať PEROM, v angličtine (ak neovládaš AJ — v rodnom jazyku, uviesť v rohu)</li>
+  <li>Číslo: 4-miestne, bez nuly, bez opakovania, bez sekvencie</li>
+  <li>IMEI telefónu: *#06# — uviesť v časti 15</li>
+  <li>Vyplnený formulár: min. NATO CONFIDENTIAL, určené miesto</li>
+  <li>Elektronická kópia: utajovaná sieť</li>
+</ul>
+<div class="callout cd">Bez správnych odpovedí z ISOPREP RF extrakciu odmietne. Vypĺňaš ho RAZ — ale pamätáš si ho NAVŽDY.</div></div>
+</div>
+
+<div id="x-test" class="section-content">
+  <div id="quiz-x"></div>
+</div>
+</div>
+
+<!-- OVERVIEW MODULE -->
+<div id="pg-o" class="module-page">
+<div class="sec-tabs">
+  <button class="sec-tab active" onclick="showSec('o','co')">Čo je SERE</button>
+  <button class="sec-tab" onclick="showSec('o','preco')">Prečo existuje</button>
+  <button class="sec-tab" onclick="showSec('o','moduly')">4 piliere</button>
+  <button class="sec-tab" onclick="showSec('o','cas')">Chronológia</button>
+  <button class="sec-tab" onclick="showSec('o','dok')">Dokumenty</button>
+  <button class="sec-tab" onclick="showSec('o','kto')">Úrovne & kto</button>
+</div>
+
+<div id="o-co" class="section-content active">
+<div style="text-align:center;padding:18px 0 10px">
+  <div style="font-size:20px;font-weight:800;letter-spacing:-.3px;background:linear-gradient(135deg,var(--s),var(--x));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Prežiť. Uniknúť. Odolať. Vrátiť sa.</div>
+  <div style="font-size:13px;color:var(--text3);margin-top:5px">Štyri príkazy — jeden súvislý systém záchrany života</div>
+</div>
+<div class="sere-big">
+  <div class="sbi sbs"><div class="sbl">S</div><div class="sbw">Survival</div><div class="sbsk">Prežitie</div></div>
+  <div class="sbi sbe"><div class="sbl">E</div><div class="sbw">Evasion</div><div class="sbsk">Únik</div></div>
+  <div class="sbi sbr"><div class="sbl">R</div><div class="sbw">Resistance</div><div class="sbsk">Odolávanie</div></div>
+  <div class="sbi sbx"><div class="sbl">E</div><div class="sbw">Extraction</div><div class="sbsk">Extrakcia</div></div>
+</div>
+<div class="card"><div class="card-title">Jedna veta: čo to je</div>
+<p class="body-text">SERE je vojenský výcvikový program NATO, ktorý pripravuje personál na situácie, keď sa ocitne odlúčený od vlastnej jednotky v nepriateľskom alebo neznámom prostredí — a musí sa buď dostať späť sám, alebo byť záchranným tímom bezpečne vyzdvihnutý.</p>
+<div class="callout ci">SERE nie je len "prežitie v prírode". Je to komplex fyzických zručností, psychologickej odolnosti, taktických postupov a dokumentačných protokolov — ktoré dohromady tvoria jeden súvislý systém.</div></div>
+
+<div class="card"><div class="card-title">Typické spúšťacie situácie</div>
+<div class="g2">
+  <div style="padding:8px 10px;background:var(--rbg);border-radius:var(--rads);font-size:12px;color:var(--r);border:1px solid var(--rb)">Zostrelenie lietadla / vrtuľníka</div>
+  <div style="padding:8px 10px;background:var(--rbg);border-radius:var(--rads);font-size:12px;color:var(--r);border:1px solid var(--rb)">Útok IED / zničenie vozidla</div>
+  <div style="padding:8px 10px;background:var(--wbg);border-radius:var(--rads);font-size:12px;color:var(--w);border:1px solid var(--wb)">Odlúčenie od jednotky pri kontakte</div>
+  <div style="padding:8px 10px;background:var(--wbg);border-radius:var(--rads);font-size:12px;color:var(--w);border:1px solid var(--wb)">Strata spojenia alebo orientácie</div>
+  <div style="padding:8px 10px;background:var(--ebg);border-radius:var(--rads);font-size:12px;color:var(--e);border:1px solid var(--eb)">Únos alebo zajatie nepriateľom</div>
+  <div style="padding:8px 10px;background:var(--xbg);border-radius:var(--rads);font-size:12px;color:var(--x);border:1px solid var(--xb)">Technická porucha vozidla za líniami</div>
+</div></div>
+</div>
+
+<div id="o-preco" class="section-content">
+<div class="card"><div class="card-title">NATO — prečo PR systém existuje</div>
+<p class="body-text">Izolácia, zajatie alebo strata NATO personálu počas operácie môže mať negatívny dopad na tri kľúčové oblasti:</p>
+<div style="display:flex;flex-direction:column;gap:7px;margin-top:9px">
+  <div style="padding:9px 12px;background:var(--bg3);border-radius:var(--rads);border:1px solid var(--border);font-size:13px"><b style="color:var(--text)">Operačná bezpečnosť</b> — zajatý vojak pod nátlakom prezradí utajované informácie: plány, frekvencie, polohy, kódy.</div>
+  <div style="padding:9px 12px;background:var(--bg3);border-radius:var(--rads);border:1px solid var(--border);font-size:13px"><b style="color:var(--text)">Morálka jednotiek</b> — osud kamaráta priamo ovplyvňuje bojovú silu celku.</div>
+  <div style="padding:9px 12px;background:var(--bg3);border-radius:var(--rads);border:1px solid var(--border);font-size:13px"><b style="color:var(--text)">Podpora verejnosti</b> — propagandistické video so zajatým vojakom podkopáva politickú podporu operácie.</div>
+</div></div>
+
+<div class="card"><div class="card-title">Prečo práve toto poradie S-E-R-E?</div>
+<div class="axiom"><b style="color:var(--text)">Survival</b> → bez fyzického prežitia nie je možné nič iné. Teplo, voda, prístrešok — bez toho zahynieš skôr, než ťa niekto zachráni.</div>
+<div class="axiom"><b style="color:var(--text)">Evasion</b> → kým si slobodný a pohybujúci sa, máš šancu. Únik predchádza zajatiu — to je výhodnejšia pozícia za všetkých okolností.</div>
+<div class="axiom"><b style="color:var(--text)">Resistance</b> → ak sa zajatiu nedá vyhnúť, musíš vedieť čo robiť. Prežiť so cťou. Ochraňovať informácie. Nespolupracovať.</div>
+<div class="axiom"><b style="color:var(--text)">Extraction</b> → všetko smeruje k jednému cieľu: vrátiť sa k vlastným silám. Komunikácia, signalizácia, bezpečné vyzdvihnutie.</div>
+<div class="callout co">Cieľ: vrátiť sa živý, zdravý, so cťou a bez kompromitácie operácie.</div></div>
+</div>
+
+<div id="o-moduly" class="section-content">
+<div class="card"><div class="card-title"><span class="badge bs">S — Survival</span> Prežitie v prostredí</div>
+<div class="tag-row"><span class="tp tps">P-L-W-F</span><span class="tp tps">Voda & filtrácia</span><span class="tp tps">Oheň & typy</span><span class="tp tps">Prístrešok</span><span class="tp tps">Navigácia</span><span class="tp tps">MGRS</span><span class="tp tps">KPZ</span><span class="tp tps">Zásada troch</span></div>
+<div style="font-size:12px;color:var(--text3);margin-top:8px">Kľúč: dehydratácia zabíja v 3 dňoch, hypotermia v hodinách. Prioritizuj podľa prostredia.</div></div>
+
+<div class="card"><div class="card-title"><span class="badge be">E — Evasion</span> Únik a vyhýbanie</div>
+<div class="tag-row"><span class="tp tpe">5 fáz úniku</span><span class="tp tpe">OCOKA</span><span class="tp tpe">SLLS</span><span class="tp tpe">Hole Up</span><span class="tp tpe">RV systém</span><span class="tp tpe">DAR/SAFR</span><span class="tp tpe">SARNEG</span><span class="tp tpe">SARDOT</span></div>
+<div style="font-size:12px;color:var(--text3);margin-top:8px">Kľúč: pohyb = najväčšie riziko prezradenia. Pohybuj sa v správny čas, správnym spôsobom.</div></div>
+
+<div class="card"><div class="card-title"><span class="badge br">R — Resistance</span> Odolávanie zajatiu</div>
+<div class="tag-row"><span class="tp tpr">CAC</span><span class="tp tpr">R2I</span><span class="tp tpr">Semafor</span><span class="tp tpr">Fázy zadržania</span><span class="tp tpr">Big Four</span><span class="tp tpr">ŽK III</span><span class="tp tpr">Reintegrácia</span></div>
+<div style="font-size:12px;color:var(--text3);margin-top:8px">Kľúč: červená vrstva semafora sa neprezrádza nikdy. Big Four = maximálna zákonná povinnosť.</div></div>
+
+<div class="card"><div class="card-title"><span class="badge bx">E — Extraction</span> Vyzdvihnutie</div>
+<div class="tag-row"><span class="tp tpx">RADIO/NORDO</span><span class="tp tpx">GTAS</span><span class="tp tpx">RAS</span><span class="tp tpx">Signalizácia</span><span class="tp tpx">NTP</span><span class="tp tpx">ISOPREP</span><span class="tp tpx">PR kódy</span></div>
+<div style="font-size:12px;color:var(--text3);margin-top:8px">Kľúč: záchranný tím ťa nepozná. ISOPREP a PR kódy sú jediný most k bezpečnému vyzdvihnutiu.</div></div>
+</div>
+
+<div id="o-cas" class="section-content">
+<div class="card"><div class="card-title">Od incidentu po reintegráciu</div>
+<div class="timeline">
+  <div class="tl-item"><div class="tl-left"><div class="tl-dot ds">S</div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title" style="color:var(--s)">Incident — okamžitá reakcia</div><div class="tl-desc">Prežiť incident. 1. pomoc. Grab bag. Zničenie citlivého materiálu. RAS. METHANE. — Survival zručnosti aktívne.</div></div></div>
+  <div class="tl-item"><div class="tl-left"><div class="tl-dot de">E</div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title" style="color:var(--e)">Prvotný pohyb</div><div class="tl-desc">Maskovanie. Taktický presun (SLLS) do Hole Up. RLY každých 300–400m. — Survival (navigácia) + Evasion.</div></div></div>
+  <div class="tl-item"><div class="tl-left"><div class="tl-dot de">E</div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title" style="color:var(--e)">Hole Up</div><div class="tl-desc">Spojenie s TOC. Ošetrenie (Survival). Určenie polohy (Survival). Revízia EPA. — Survival a Evasion sa prelínajú.</div></div></div>
+  <div class="tl-item"><div class="tl-left"><div class="tl-dot de">E</div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title" style="color:var(--e)">Presun k DAR</div><div class="tl-desc">EPA + 2h/24h RV systém. Každý deň: voda, jedlo (Survival). Protisledovanie, psy (Evasion).</div></div></div>
+  <div class="tl-item"><div class="tl-left"><div class="tl-dot dr">R</div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title" style="color:var(--r)">Ak dôjde k zajatiu → Resistance</div><div class="tl-desc">CAC/R2I. Semafor. Big Four. Fázy zadržania. — Evasion neuspela, Resistance je posledná obranná línia.</div></div></div>
+  <div class="tl-item"><div class="tl-left"><div class="tl-dot dx">E</div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title" style="color:var(--x)">Extraction — DAR dosiahnutý</div><div class="tl-desc">Spojenie s RF. Autentifikácia. Signalizácia. NTP. — Všetky štyri piliere konvergujú.</div></div></div>
+  <div class="tl-item"><div class="tl-left"><div class="tl-dot dn">✓</div></div><div class="tl-content"><div class="tl-title">Reintegrácia + SERE debrief</div><div class="tl-desc">Zdravotná starostlivosť. Zber intel. Návrat k jednotke. Cieľ dosiahnutý.</div></div></div>
+</div></div>
+</div>
+
+<div id="o-dok" class="section-content">
+<div class="card"><div class="card-title">Hierarchia dokumentov</div>
+<div class="doc-row"><span class="doc-lbl" style="color:var(--x)">SPINS</span><span class="doc-desc">Special Instructions — vydáva JPRCC pre AOR. Obsahuje kódy týždňa, DAR, SARDOT, schémy komunikácie. Zostáva platný počas celej operácie. Základný dokument.</span></div>
+<div class="doc-row"><span class="doc-lbl" style="color:var(--e)">EPA</span><span class="doc-desc">Evasion Plan of Action — individuálny plán pre každú misiu. Spracúva TOC PR POC zo SPINS. Trasy, RV, signalizačné prostriedky, únikové plány.</span></div>
+<div class="doc-row"><span class="doc-lbl" style="color:var(--r)">ISOPREP</span><span class="doc-desc">Isolated Personnel Report — identifikačná karta každého vojaka. Pred nasadením. Min. NATO CONFIDENTIAL. RF overuje identitu pri extrakcii.</span></div>
+<div class="doc-row"><span class="doc-lbl" style="color:var(--s)">SARNEG</span><span class="doc-desc">Kódovanie čísel v neutajovanej sieti. 10-miestne slovo zo SPINS.</span></div>
+<div class="doc-row"><span class="doc-lbl" style="color:var(--s)">SARDOT</span><span class="doc-desc">Pomenovaný bod v teréne zo SPINS. Hlásenie polohy ako azimut + vzdialenosť.</span></div>
+<div class="callout co">Hierarchia: SPINS (celá AOR) → EPA (každá misia) → ISOPREP (každý vojak)</div></div>
+
+<div class="card"><div class="card-title">PR systém — štruktúra velenia</div>
+<div class="pr-step"><span class="pr-en">JFC</span><span class="pr-sk">Najvyšší veliteľ — zodpovednosť za celý PR systém</span></div>
+<div class="pr-step"><span class="pr-en">JPRC</span><span class="pr-sk">Joint Personnel Recovery Centre — operačné centrum</span></div>
+<div class="pr-step"><span class="pr-en">PRCC</span><span class="pr-sk">Personnel Recovery Coordination Cell — úroveň LCC/ACC/SOCC</span></div>
+<div class="pr-step"><span class="pr-en">PR POC</span><span class="pr-sk">Point of Contact — zodpovedná osoba v každej jednotke</span></div>
+<div class="pr-step"><span class="pr-en" style="color:var(--s)">ISOP</span><span class="pr-sk">Každý príslušník na misii s platným ISOPREP a EPA</span></div></div>
+</div>
+
+<div id="o-kto" class="section-content">
+<div class="card"><div class="card-title">Tri úrovne SERE výcviku</div>
+<div class="lvl-grid">
+  <div class="lvi lva"><div class="lvl">A</div><div class="lvt">Povedomie</div><div class="lvd">Základné pochopenie. Pre všetok personál NATO pred nasadením.</div></div>
+  <div class="lvi lvb"><div class="lvl">B</div><div class="lvt">Základný</div><div class="lvd">Praktické zručnosti. Pre personál s vyšším rizikom izolácie.</div></div>
+  <div class="lvi lvc"><div class="lvl">C</div><div class="lvt">Pokročilý</div><div class="lvd">Realistické scenáre zadržania, R2I. ŠS, piloti, poradcovia.</div></div>
+</div>
+<div class="callout cw">Level C = fyzicky a psychicky najnáročnejší výcvik. Cieľ: odhaliť vlastné slabiny v bezpečnom prostredí — nie na nasadení.</div></div>
+
+<div class="card"><div class="card-title">Minimálny štandard pred každým nasadením</div>
+<ul class="bl">
+  <li>Správne vyplniť ISOPREP a pamätať si autentifikačné údaje</li>
+  <li>Poznať PR kódy zo SPINS (Word, Letter, Number, Color, DURESS WORD)</li>
+  <li>Poznať SARNEG kódovacie slovo a vedieť zakódovať súradnice</li>
+  <li>Poznať SARDOT body v AOR</li>
+  <li>Mať briefovanú EPA pred každou misiou</li>
+  <li>Ovládať základné signalizačné prostriedky a NTP</li>
+  <li>Poznať Big Four — maximálna zákonná povinnosť podľa ŽK III</li>
+</ul>
+<div class="callout co">Záverečná myšlienka: SERE nie je súbor izolovaných techník — je to myslenie pod tlakom. Survival ti dá čas. Evasion slobodu. Resistance česť. Extraction ťa dostane domov.</div></div>
+</div>
+</div>
+
+<div class="pfooter">
+  <div class="pfdots">
+    <div class="pfd" id="pfd-s"></div>
+    <div class="pfd" id="pfd-e"></div>
+    <div class="pfd" id="pfd-r"></div>
+    <div class="pfd" id="pfd-x"></div>
+  </div>
+  <span id="pf-text">Vyber modul a začni výcvik</span>
+</div>
+
+<script>
+const quizData = {
+  s: [
+    {q:"Čo vyjadruje zásada troch pri prežití?",opts:["Tri typy prístreškov, tri zdroje vody, tri spôsoby zapaľovania ohňa","Maximálne limity bez vzduchu (3 min), prístrešku (3 hod), vody (3 dni) a jedla (3 týždne) — určujú priority prežitia","Tri povinné zastávky počas presunu každých 24 hodín","Minimálne zásoby pre 3-člennú skupinu na 3 dni"],correct:1,exp:"Zásada troch: 3 min bez vzduchu, 3 hod bez prístrešku (extrémne podmienky), 3 dni bez vody, 3 týždne bez jedla. Určuje poradie riešenia priorít v teréne."},
+    {q:"Čo znamená P-L-W-F?",opts:["Pohyb-Lokácia-Výzbroj-Frekvencia — taktický rámec pre boj v teréne","Protection-Location-Water-Food — prioritný rámec pre situácie prežitia","Pozorovanie-Lokácia-Výstroj-Filtrácia — logistický protokol","Presun-Latéria-Vybavenie-Filtrácia — operačný postup"],correct:1,exp:"P-L-W-F = Protection (ochrana/prístrešok), Location (poloha/navigácia), Water (voda), Food (jedlo). Je to prioritný rámec — nie dogma. Hypotermia môže posunúť prístrešok pred vodu."},
+    {q:"Pri ktorej strate tekutín nastávajú poruchy zraku, sluchu a svalové kŕče?",opts:["1–2 %","2–5 %","5 %","10 % — kritický stav"],correct:3,exp:"Strata 10 % objemu tekutín je kritický stav: poruchy zmyslov, letargia, mdloby, svalové kŕče, neschopnosť prehltnúť. Nutný lekársky zákrok."},
+    {q:"Aké je správne poradie vrstiev improvizovaného filtra (zhora nadol)?",opts:["Tráva → piesok → drevené uhlie → látka","Látka → drevené uhlie → piesok/štrk → tráva","Uhlie → piesok → tráva → látka","Piesok → uhlie → látka → tráva"],correct:1,exp:"Látka (predfilter) → Drevené uhlie (kľúčová absorpčná vrstva) → Piesok/štrk → Tráva. Po filtrácii VŽDY prevariť!"},
+    {q:"Prečo nesmieš jesť ak nemáš dostatok vody?",opts:["Jedlo spôsobuje únavu a zhoršuje orientáciu","Trávenie vyžaduje vodu — urýchli dehydratáciu","Jedlo zvyšuje teplotu a potenie","Jedlo v teréne je vždy kontaminované"],correct:1,exp:"Trávenie si vyžaduje vodu. Bez dostatku vody jedlo ďalej dehydratuje. Bez vody zahynieš za 3 dni — bez jedla vydržíš týždne."},
+    {q:"Aká teplota dosahuje iskra z kresadla (firesteel)?",opts:["Asi 500 °C","Okolo 1 200 °C","Zhruba 3 000 °C","Viac ako 5 000 °C"],correct:2,exp:"Iskra z kresadla dosahuje cca 3 000 °C, čo umožňuje zapálenie aj ťažšie zápalných materiálov ako oceľová vata alebo brezová kôra."},
+    {q:"Čo je Dakota fire hole a prečo je takticky výhodný?",opts:["Oheň v klade — ideálny na dlhé horenie bez prikladania","Oheň pod úrovňou povrchu — dve prepojené jamy, ideálny pre maskovanie a efektívne spaľovanie","Ruská sviečka — štiepaná klada na varenie","Oheň na rošte — izoluje od vlhkej pôdy"],correct:1,exp:"Dakota fire hole = dve jamy prepojené tunelom. Ohnisko + prívod vzduchu. Oheň je pod povrchom — ideálny pre maskovanie. Slabina: vietor od ohniska ho zhasne."},
+    {q:"Aký koeficient použiješ na korekciu vzdušnej vzdialenosti z mapy pri členitom teréne?",opts:["× 1,10","× 1,25","× 1,50","× 2,00"],correct:1,exp:"Vzdušná vzdialenosť × 1,25 = reálnejší odhad v členitom teréne. Priemerný krok = 75 cm → prepočítaj vzdialenosť na kroky pred pochodom."},
+    {q:"Čo je SECHALT a kedy sa vykonáva?",opts:["Núdzová signalizácia po kontakte s ENY","Krátka zastávka — pozorovanie, načúvanie, vnímanie okolia; po 15 min pohybu a pravidelne","Technika obchádzania nepriechodných prekážok","Metóda zamaskovania ohňa pred odchodom z tábora"],correct:1,exp:"SECHALT = krátka zastávka. Zastaň, pozoruj, načúvaj, vnímaj pachy. Po prvých 15 min (kontrola obuvi, výstroje) a potom pravidelne. Slúži aj na určenie orientačného bodu."},
+    {q:"Akú maximálnu kapacitu na spracovanie vody naraz má žalúdok?",opts:["0,3 litra","0,5 litra","0,8 litra","1,2 litra"],correct:2,exp:"Žalúdok spracuje naraz max. 0,8 litra. Pi pravidelne v malých dávkach, nie jednorazovo veľké množstvá."},
+    {q:"Čo je solárny kondenzátor vody?",opts:["Špeciálny filter pomocou slnečného tepla","Jama 60cm hlboká × 1m, pokrytá fóliou — kondenzuje pôdnu vlhkosť; funguje aj na morskú vodu","Improvizovaná nádoba na dažďovú vodu","Signalizačná metóda pomocou odrazu slnka"],correct:1,exp:"Solárny kondenzátor: jama 60cm × 1m, nádoba v strede, plastová fólia s kamienkom. Slnko ohreje pôdu → para → kondenzát na fólii → steká do nádoby. Funguje aj na morskú vodu."},
+    {q:"Kde sa nachádza Polárka a ako ju nájdeš?",opts:["Najjasnejšia hviezda na oblohe — nájdeš ju vždy na juhu","Najjasnejšia hviezda Malého voza, 1° od severného pólu — nájdeš ju predĺžením β-α Veľkého voza × 5","Hviezda na juhozápade — viditeľná len v zime","Súčasť súhvezdia Kasiopei — vždy na severe, ale mení polohu"],correct:1,exp:"Polárka = najjasnejšia hviezda Malého voza. Od severného pólu odchýlená len o 1°. Nájdi ju predĺžením vzdialenosti hviezd β a α Veľkého voza × 5. Spusti kolmicu nadol = SEVER."},
+    {q:"Prečo sa pri zimnom prístrešku vykopáva schodík v predsieni?",opts:["Na odkladanie výstroje mimo kontaktu so zemou","Studený vzduch klesá — schodík ho zadrží v predsieni, vnútro zostáva teplejšie","Slúži ako únikový tunel v prípade ohrozenia","Umožňuje lepší odtok vody pri topení snehu"],correct:1,exp:"Studený vzduch je ťažší a klesá. Schodík v predsieni zabezpečí, že studený vzduch zostane nižšie a do obytnej časti vstupuje menej. Platí pre stan aj improvizovaný zimný prístrešok."},
+    {q:"Ako postupuješ pri pochode podľa azimutu?",opts:["Pochoduješ s kompasom stále pred tvárou a sleduješ magnetickú strelku","Nastavíš azimut, určíš si výrazný bod vopred, odložíš kompas, dôjdeš k bodu — postup opakovaš","Pochoduješ v smere vetra a kontroluješ kompas každých 5 minút","Azimut nastavíš podľa mapy a postupuješ priamo bez zastávok"],correct:1,exp:"Pri pochode podľa azimutu: nastaviš azimut na kompase, určíš si výrazný bod v smere azimutu, odložíš kompas a dôjdeš k bodu. Celý postup opakovaš. Nepochoduješ s kompasom stále pred tvárou."},
+    {q:"Aký je maximálny odporúčaný počet osôb v skupine pri únikovom presune?",opts:["1 osoba — max utajenie","2–3 osoby","5–6 osôb","10 osôb — čata"],correct:1,exp:"Max. 2–3 osoby. Väčšia skupina je ľahšie odhaliteľná, zanecháva výraznejšie stopy a je ťažšie koordinovateľná v tichu. Komunikácia výhradne ručnými signálmi."},
+    {q:"Čo je MGRS a ako sa číta súradnica 33U VQ 4275 1630?",opts:["MGRS = Military Ground Reference System; čítanie: vždy od severu na juh","MGRS = Military Grid Reference System; čítanie: zľava doprava a zdola nahor. 33U = GZD pásmo, VQ = 100km štvorec, 4275 = easting, 1630 = northing","MGRS = Map Grid Reference Standard; číslice sa čítajú v poradí ako sú napísané","MGRS = Military Geographic Reference System; easting a northing sa zamieňajú podľa polohy"],correct:1,exp:"MGRS (Military Grid Reference System) = štandardný vojenský súradnicový systém. Číta sa zľava doprava a zdola nahor: 33U = GZD pásmo, VQ = 100km štvorcov, 4275 = easting, 1630 = northing."},
+    {q:"Prečo je oheň na otvorenom priestranstve nevýhodný?",opts:["Spotrebúva viac paliva a ťažšie sa udržuje v rovnomernej intenzite","Demaskujúci charakter — svetelná žiara, dym a stopy sú viditeľné nepriateľovi. Výhodnejší je oheň v členitom teréne s vegetáciou.","Na otvorených priestranstvách väčší vietor hasí oheň rýchlejšie","Otvorené priestranstvo je chladnejšie — oheň neposkytuje dostatočné teplo"],correct:1,exp:"Oheň má silne demaskujúci charakter: svetelná žiara, dym, zvyšky po horení. Na otvorených priestranstvách je viditeľnosť maximálna. Výhodnejší je oheň v členitom teréne s vegetáciou ako prirodzeným maskovaním."},
+    {q:"Čo je Ruská sviečka (Švédska fakľa) a kedy ju využiješ?",opts:["Oheň v klade — dlho horiaci, vhodný pre skupiny v zime","Štiepaná klada ~30cm × 20cm — ideálna na varenie, dlho horí, neprikladá sa, vzduch prúdi zdola","Signálny oheň z mokrého lístia — generuje hustý dym","Oheň pod úrovňou povrchu — maskovaný pred vzdušným pozorovaním"],correct:1,exp:"Ruská sviečka (Švédska fakľa): kladá 30cm, priemer min. 20cm, štiepená na 4 časti, prívod vzduchu zdola. Ideálna na varenie — dlho horí bez prikladania."},
+    {q:"Ako správne určíš svetové strany pomocou hodiniek a slnka?",opts:["Hodinky namieriš dvanástkou na slnko, stred uhla ukazuje sever","Malú ručičku namieríš na slnko, os uhla medzi ňou a dvanástkou (13:00 letný čas) = JUH. Dopoludnia: v smere hod. ručičiek, poobede: v protismere.","Najkratší uhol medzi malou ručičkou a dvanástkou vždy ukazuje juh — bez výnimky","Hodiny dáš vertikálne a štítok hodín otočíš na sever"],correct:1,exp:"Hodinky vodorovne. Malú ručičku namieríš na slnko. Os uhla medzi hodinovou ručičkou a 12:00 (13:00 letný čas) = JUH. Dopoludnia: postupuješ v smere hodinových ručičiek a stred = JUH. Poobede: v protismere, stred = JUH."},
+    {q:"Čo musíš urobiť s vodou zo solárneho kondenzátora alebo improvizovaného filtra pred pitím?",opts:["Stačí precediť cez látku — chemické nečistoty sú zachytené filtrom","VŽDY prevariť — var likviduje životne nebezpečné baktérie, filtrácia sama nestačí","Nechať usadiť 24 hodín — baktérie sa usadia na dne","Pridať dezinfekčné tablety — prevarenie nie je potrebné"],correct:1,exp:"Po akomkoľvek získaní a úprave vody je nutné ju VŽDY prevariť. Var likviduje životne nebezpečné baktérie. Filtrácia odstráni mechanické nečistoty, ale nie baktérie. Kombinácia filtrácia + var = bezpečná voda."}
+  ],
+  e: [
+    {q:"Čo je IMDC a aký má štatút?",opts:["Vojenská záchranná jednotka","Isolated, Missing, Detained or Captured — bojovník schopný vykonávať bojovú činnosť až do zajatia","Kódové označenie záchranného vrtuľníka","Dokument evidujúci PR incidenty"],correct:1,exp:"IMDC = Isolated, Missing, Detained or Captured. Unikajúca osoba má štatút bojovníka schopného vykonávať bojovú činnosť — len do okamihu zajatia nepriateľom."},
+    {q:"Čo predstavuje skratka E&R?",opts:["Electronic & Radio — systém šifrovania","Evasion and Recovery — proces úniku a záchrany, neoddeliteľná súčasť operácií","Extraction & Reintegration — posledné dve fázy SERE","Emergency and Response — hlásenie incidentov"],correct:1,exp:"E&R (Evasion and Recovery) je proces záchrany osôb násilne odlúčených od vlastnej jednotky. Označovaná ako najvyššia forma odolávania nepriateľovi."},
+    {q:"Čo je RAS a kde ho ISOP umiestni?",opts:["Rádiový autentizačný systém — kód v ISOPREP","Recovery Activation Signal — signál pri incidente, viditeľný 360°, informuje záchranné jednotky že ISOP je nažive a postupuje podľa EPA","Rescue Approach Signal — svetelný signál pre pilot pri pristátí","Rapid Assault Squad — záchranná jednotka"],correct:1,exp:"RAS (Recovery Activation Signal) = 'Som tu a som pripravený k záchrane.' Umiestni sa pri mieste incidentu počas ICOA. Viditeľný 360°, bezpečné miesto. Tvar a farbu určujú SPINS."},
+    {q:"Aký je správny postup fáz úniku?",opts:["Hole Up → ICOA → pohyb → presun → Pick Up","ICOA → prvotný pohyb → Hole Up → presun k Pick Up → vyzdvihnutie","Pohyb → ICOA → signalizácia → Hole Up → extrakcia","Presun → ICOA → Hole Up → signalizácia → War RV"],correct:1,exp:"Správne poradie: 1. ICOA (okamžité opatrenia), 2. Prvotný pohyb (do Hole Up), 3. Hole Up (úkryt, revízia EPA), 4. Presun k Pick Up (smerom k DAR/RV), 5. Vyzdvihnutie."},
+    {q:"Čo vyjadruje OCOKA?",opts:["Spôsob kódovania pozície","Observation, Cover & Concealment, Obstacles, Key Terrain, Avenues of Approach — rámec pre hodnotenie terénu","Operačný kontrolný orgán záchranných operácií","Protokol na overenie identity ISOP"],correct:1,exp:"OCOKA = Observation, Cover & Concealment, Obstacles, Key Terrain, Avenues of Approach. Systematické hodnotenie terénu pri plánovaní trasy úniku."},
+    {q:"Ako funguje 2 hod. RV a aké je pravidlo OPEN/CLOSED?",opts:["Každé 2 hod. sa presúva o 2 km smerom k DAR","Aktivuje sa po kontakte s ENY, otvorený 2 hod. Aktualizuje sa každých 30–60 min. Jeden OTVORENÝ, predchádzajúci ZATVORENÝ — posledný vybraný je vždy zatvorený","Otvorený nepretržite 24 hod., nahradený DAR bodom","Platí len pre vzdušné záchranné operácie"],correct:1,exp:"2 hod. RV sa aktivuje pri odlúčení tímu. Otvorený 2 hodiny od kontaktu. Aktualizuje sa každých 30–60 min. Pravidlo: jeden otvorený, predchádzajúci zatvorený. Posledný vybraný = vždy zatvorený."},
+    {q:"Čo je DURESS WORD?",opts:["Slovo potvrdzujúce bezpečnosť ISOP","Nátlakové slovo — varovanie pre TOC/RF že ISOP vysiela pod nátlakom. RF nepristúpi na extrakciu a zmení kódy.","Aktivačné slovo pre CSAR operáciu","Kódové označenie polohy keď SARNEG nie je dostupný"],correct:1,exp:"DURESS WORD = varovanie, že ISOP vysiela pod nátlakom — je v zajatí alebo nútenej situácii. RF vie, že kontakt je kompromitovaný a nepristúpi na extrakciu."},
+    {q:"Čo je SARNEG?",opts:["Satelitný záchranný navigačný systém","Search And Rescue Numeric Encryption Grid — 10-miestny kód kde každé písmeno = číslica 0–9, kódovanie polohy v neutajovanej sieti","Kódy pre GTAS signalizáciu","Šifrovaný komunikačný kanál"],correct:1,exp:"SARNEG = kódovanie čísel pomocou 10-miestneho kódovacieho slova. Príklad: HOCKEYSTAR → H=0, O=1... Umožňuje bezpečne oznámiť súradnice cez neutajovanú sieť."},
+    {q:"Aký je rozdiel medzi SARNEG a SARDOT?",opts:["SARNEG je denný kód, SARDOT je týždenný","SARNEG kóduje čísla písmenami; SARDOT je pomenovaný bod v teréne — ISOP hlási polohu ako azimut a vzdialenosť do SARDOT","Oba sú totožné systémy","SARNEG = RADIO, SARDOT = NORDO"],correct:1,exp:"SARNEG = metóda kódovania čísel. SARDOT = konkrétny bod v teréne zo SPINS. ISOP hlási polohu ako azimut a vzdialenosť k SARDOT bodu — bez prezradenia GPS súradníc."},
+    {q:"Čo je DAR a ako sa líši od War RV?",opts:["DAR = letecký bod, War RV = pozemný bod","DAR (Designated Area of Recovery) je vopred určený priestor pre vyzdvihnutie; War RV je cieľový bod úniku — bezpečný úkryt na rozhraní priateľského územia kde ISOP kontaktuje dôveryhodnú osobu","Oba sú totožné — War RV je staré označenie","DAR platí len cez deň, War RV v noci"],correct:1,exp:"DAR = vopred určené body pre vyzdvihnutie v AOR. War RV = cieľový bod celého úniku — bezpečný úkryt na hranici priateľského územia kde ISOP stretáva dôveryhodnú osobu na pomoc k vlastným silám."},
+    {q:"Prečo je pohyb pozdĺž ciest a železníc vysoko rizikový?",opts:["Cesty monitorujú len civilisti, nie ENY","ENY cesty aktívne kontroluje, zanechávaš stopy a pach — vysoká šanca chytenia","Pohyb pri ceste narušuje maskáč","Asfalt je viditeľný z diaľky"],correct:1,exp:"Cesty, mosty a železnice ENY aktívne monitoruje. Zanechávaš stopy a pach. Koľaje = výborná orientácia, ALE vysoká šanca chytenia. Pri nevyhnutnom prekčoraní: zaľahni, odpozoruj, prebehnúť kolmo."},
+    {q:"Čo musí obsahovať EPA (minimálne požiadavky)?",opts:["Stačí mapa a komunikačná frekvencia","Identifikácia, plán trasy, únikový plán (zranený/nezranený) 48/36/24 hod., signalizácia, RV/DAR, PR kódy, SARNEG, SARDOT, DURESS WORD, komunikačná schéma","EPA je povinná len pre letcov","Stačí PR NUMBER a PR WORD"],correct:1,exp:"Minimálne požiadavky EPA: identifikácia (manifest), plán trasy, únikový plán (verzia bez aj so zranením), signalizačné prostriedky, RV/DAR, PR kódy, SARNEG, SARDOT, DURESS WORD, komunikačná schéma."},
+    {q:"Čo je JPRC a aká je jeho úloha?",opts:["Joint Protection and Recovery Command — veliteľstvo špeciálnych síl","Joint Personnel Recovery Centre — operačné centrum záchrany na úrovni JFC, koordinuje celý PR systém","Jednotka pátrania a záchranných cvičení","Spravodajské centrum pre hodnotenie PR incidentov"],correct:1,exp:"JPRC (Joint Personnel Recovery Centre) = operačné centrum záchrany na úrovni JFC. Koordinuje celý PR systém, vydáva SPINS a ISOPREP management pre AOR."},
+    {q:"Čo je SLLS a prečo zahŕňa zmeny smeru pohybu?",opts:["Špeciálne lampy pre nočný presun; zmeny smeru zabraňujú oslneniu","Stop, Look, Listen, Smell — krátke zastávky a zmeny smeru. Priamočiary pohyb je predvídateľný — ENY vie kam smeruješ. Technika háčika mätie sledovateľa.","Systém lokalizácie pomocou satelitu; zmeny smeru = kalibrácia signálu","Taktika skupinového pohybu"],correct:1,exp:"SLLS = Stop, Look, Listen, Smell. Krátke zastávky + zmeny smeru (technika háčika). Priamočiary pohyb = ENY vie presne kam smeruješ. Zmeny smeru znemožňujú lineárnu predikciu pohybu a mätú pátracích psov."},
+    {q:"Čo je War RV?",opts:["Záchranný bod určovaný záchranným tímom počas operácie","Cieľový bod celého úniku — bezpečný úkryt na hranici priateľského územia, kde ISOP kontaktuje dôveryhodnú osobu na pomoc k vlastným silám","Vojenský rádiostaničný bod","Kódové slovo pre aktiváciu záchrannej operácie"],correct:1,exp:"War RV = cieľový bod celého úniku. Väčšinou bezpečný úkryt/dom na hranici spriateleného územia. ISOP sa tu stretáva s dôveryhodnou osobou, ktorá mu pomôže dostať sa k vlastným silám. Je vopred určený a uložený v EPA."},
+    {q:"Čo sa stane s PR kódmi po ich použití v kompromitovanej situácii?",opts:["Zostávajú platné do konca operácie","Pre ISOP platné počas celého úniku; pre ostatné jednotky v AOR sa OKAMŽITE menia — ENY ich nemôže znovu použiť","Menia sa automaticky každých 6 hodín","Kódy sú určené len pre ISOP — nikto iný ich nemôže zneužiť"],correct:1,exp:"Pre ISOP kódy platia po celú dobu úniku. Ale akonáhle sú použité, pre OSTATNÉ jednotky sa OKAMŽITE menia — zabráni sa falošnej komunikácii s RF alebo inými jednotkami."},
+    {q:"Čo je Hole Up a aké vlastnosti musí mať?",opts:["Nízko položené miesto blízko vodného zdroja — dobrý kryt","Vyvýšené, skryté miesto s viacerými únikovými smermi — spojenie, ošetrenie zranení, určenie polohy, revízia EPA; vždy pripravené okamžite opustiť","Čo najbližšie k miestu incidentu","V blízkosti cesty pre rýchlu evakuáciu"],correct:1,exp:"Hole Up: vyvýšené, skryté miesto s viacerými únikovými smermi. Na mieste: nadviazať spojenie, ošetriť zranenia, určiť polohu na mape, revidovať EPA. VŽDY pripravené okamžite opustiť — nikdy sa neuviazneš."},
+    {q:"Prečo reintegrácia začína okamžite?",opts:["Záchranné jednotky musia rýchlo uvoľniť ISOP pre ďalšiu misiu","Informácie zo zajatia alebo úniku majú krátkodobú platnosť — SERE debrief prebieha súbežne so zdravotnou starostlivosťou; čím skôr, tým vyššia spravodajská hodnota","Reintegrácia je len psychologická a trvá dlho","NATO direktíva vyžaduje 72-hodinový protokol"],correct:1,exp:"Reintegrácia začína OKAMŽITE po odovzdaní ISOP. SERE debrief (zber INTEL) prebieha paralelne so zdravotnou starostlivosťou — informácie o polohe väznice, stráži, plánoch ENY rýchlo strácajú spravodajskú hodnotu."},
+    {q:"Čo je ISOPREP a kedy sa vypĺňa?",opts:["Operačný plán úniku — vypĺňa sa po incidente","Isolated Personnel Report — základná dokumentácia pre identifikáciu ISOP záchrannou jednotkou; vypĺňa sa PRED nasadením; min. NATO CONFIDENTIAL","Formulár zdravotného stavu — vypĺňa sa počas liečby po záchrane","Spravodajský formulár — vypĺňa PR POC po záchrane"],correct:1,exp:"ISOPREP = Isolated Personnel Report. Základná dokumentácia pre autentifikáciu ISOP záchrannou jednotkou. Vypĺňa sa PRED nasadením. Min. NATO CONFIDENTIAL. Vytiahnutá len pri PR incidente. Bez nej RF nemôže overiť koho zachraňuje."},
+    {q:"Čo je EPA a kto ho vypracúva?",opts:["Emergency Protocol Activation — aktivuje ho ISOP počas incidentu","Evasion Plan of Action — individuálny únikový plán pred nasadením, vypracúva TOC PR POC zo SPINS; ISOP ho musí poznať naspamäť","Evidencia pohybu a akcie — protokol veliteľa skupiny","Encrypted Position Announcement — šifrovaná správa o polohe"],correct:1,exp:"EPA (Evasion Plan of Action) = individuálny plán činností pripravený PRED nasadením. Vypracúva TOC PR POC vychádzajúc zo SPINS. Obsahuje trasy, RV body, signalizáciu, únikové plány. ISOP ho musí poznať naspamäť."}
+  ],
+  r: [
+    {q:"Čo znamená CAC a čím sa líši od R2I?",opts:["CAC = Combat After Contact; R2I = Reakcia v Izolácii","CAC = Conduct After Capture — celkové správanie počas zadržania (vyšetrovacia + spoločná fáza); R2I = Resistance to Interrogation — odolávanie výsluchom (podmnožina CAC)","Oba sú totožné programy — líšia sa len názvom","CAC = výcvik civilistov, R2I = vojenský personál"],correct:1,exp:"CAC (Conduct After Capture) je širší rámec — celé správanie počas zadržania, vrátane vyšetrovacej a spoločnej fázy. R2I (Resistance to Interrogation) je zameraný špecificky na techniky odolávanie výsluchom."},
+    {q:"Prečo je úvodné zadržanie najnebezpečnejšia fáza?",opts:["Zadržaný ešte nezná prostredie","Až 70% úmrtí nastane v tejto fáze — HT rozhoduje koho si nechá, situácia nie je ovplyvniteľná zadržaným","Zadržaný je fyzicky najslabší","Záchranné sily sú najmenej schopné identifikovať polohu"],correct:1,exp:"Úvodné zadržanie je štatisticky najnebezpečnejšie — 70% úmrtí v tejto fáze. HT rozhoduje koho si nechá. Správne správanie: pokojne, neprovokuj, zbieraj informácie počas spútavania."},
+    {q:"Aké štyri informácie musí uviesť POW podľa čl. 17 ŽK III?",opts:["Meno, adresa, jednotka, dátum nasadenia","Meno, hodnosť, dátum narodenia a číslo vojenskej evidencie — Big Four","Meno, hodnosť, ISOPREP číslo, národnosť","Hodnosť, číslo evidencie, krvná skupina, alergie"],correct:1,exp:"Čl. 17 ŽK III — Big Four: Meno, Hodnosť, Dátum narodenia, Číslo vojenskej evidencie. Nič viac nemusí poskytnúť. Mučenie na získanie ďalších informácií = vojnový zločin."},
+    {q:"Čo obsahuje ČERVENÁ vrstva semafora?",opts:["Bežné osobné informácie — rodina, záľuby","Utajované skutočnosti, kódy, šifry, taktické plány, PR kódy, frekvencie — NIKDY sa neprezradí","Pracovné informácie — vydávajú sa opatrne","Zdravotný stav — dôležité pre humanitárne zaobchádzanie"],correct:1,exp:"ČERVENÁ = utajované skutočnosti, kódy, šifry, DURESS WORD, PR kódy, ISOPREP čísla, taktické plány, frekvencie, EPA. Táto vrstva sa neprezrádza ZA ŽIADNYCH OKOLNOSTÍ."},
+    {q:"Prečo je rýchla odpoveď pri výsluchu nebezpečná?",opts:["Pôsobí dobre disponovane a HT ho prepustí","Bez analýzy citlivosti odkrýva informácie zbytočne alebo predčasne — môže neúmyselne skĺznuť do hlbšej vrstvy","Rýchlosť nemá vplyv na kvalitu odpovede","HT si myslí, že odpoveď je naučená naspamäť"],correct:1,exp:"Rýchla odpoveď = bez analýzy otázky a zaradenia do semafora. Správny postup: Vypočuť → Analyzovať → Odpovedať → vrstva po vrstve. Pomalosť je taktická, nie slabosť."},
+    {q:"Čo je Štokholmský syndróm a ako ho musí zadržaný potlačiť?",opts:["Panika v uzavretom priestore — kontrola dýchania","Emocionálna väzba obete k páchateľovi. Taktický vzťah s HT ÁNO (nástroj na výhody a informácie) — citová závislosť NIE","Syndróm dehydratácie — rieši sa vodou","Strata časovej orientácie — sledovanie denného cyklu"],correct:1,exp:"Štokholmský syndróm = emocionálna väzba obete k únoscovi. V CAC je nebezpečný. Buduj vzťah TAKTICKY — ako nástroj na získanie informácií alebo výhod, bez emocionálnej závislosti."},
+    {q:"Čo garantuje čl. 13 ŽK III?",opts:["Právo na právneho zástupcu","Ľudské zaobchádzanie a zákaz represálií — POW nesmie byť mučený, ponižovaný ani použitý ako živý štít","Právo odmietnuť akúkoľvek prácu","Právo na prepustenie po 30 dňoch"],correct:1,exp:"Čl. 13 ŽK III: VZ musia byť chránení pred násilím, zastrašovaním a ponižovaním. Zákaz represálií. POW nesmie byť použitý na nebezpečné alebo ponižujúce práce."},
+    {q:"Prečo je kombinácia typov výsluchu najefektívnejšia?",opts:["Šetrí čas vyšetrovateľa","Náhly prechod z priateľského na ostrý destabilizuje vypočúvaného — na túto zmenu sa nedá bez výcviku pripraviť","Kombinácia je zakázaná ŽK III","Len pre skupinové výsluchy"],correct:1,exp:"Kombinácia typov (priateľský → cynický → ostrý, alebo náhle prechody) je najefektívnejšia technika. Dezorientuje, narúša plán odpovede a zvyšuje psychologický tlak."},
+    {q:"Čo je VYŠETROVACIA fáza CAC výcviku?",opts:["Cvičiaci vyšetruje iných — nácvik kladenia otázok","Individuálne výsluchy — cvičiaci reaguje na rôzne typy A zároveň zbiera informácie o vyšetrovateľoch a ich technikách","Skupinová fáza — nácvik vedenia skupiny","Záverečné hodnotenie a debrief"],correct:1,exp:"Vyšetrovacia fáza CAC = individuálne výsluchy rôznych typov. Cvičiaci NIELEN reaguje, ale aktívne zbiera informácie o vyšetrovateľoch a technikách — použiteľné pri úteku a debriefingu."},
+    {q:"Aká je správna poloha pri záchrannej akcii?",opts:["Aktívne sa pripojiť k záchrancom","Non-Threatening Posture — zaist zbrane, chrbtom ku záchrancom, ruky nad hlavou, ID card viditeľne; NEROZBIEHAJ SA bez výslovného pokynu","Okamžite utiecť čo najďalej","Zostať bez pohybu kým záchranári nezaistia priestor"],correct:1,exp:"NTP (Non-Threatening Posture): zaist zbrane, poloha chrbtom ku záchrancom, ruky nad hlavou, ID card viditeľne. NIKDY sa nerozbiehaj bez pokynu — riziko priateľskej paľby."},
+    {q:"Čo garantuje čl. 70 a 71 ŽK III?",opts:["Právo na neobmedzené telefonáty","Právo informovať rodinu čo najskôr + aspoň dve listy a štyri pohľadnice mesačne; cenzúra povolená, systematické zadržiavanie nie","Prístup k internetu","Návšteva rodiny raz za tri mesiace"],correct:1,exp:"Čl. 70: POW musí mať možnosť informovať rodinu o zajatí. Čl. 71: Aspoň 2 listy a 4 pohľadnice mesačne. Cenzúra povolená, ale systematické zadržiavanie zakázané."},
+    {q:"Čo je SPOLOČNÁ fáza CAC výcviku?",opts:["Fyzický výcvik úteku zo spút","Správanie skupiny pod tlakom — spolupráca, vedenie (rola leadra), skupinová dynamika pri zadržaní","Nácvik výsluchu navzájom","Hodnotenie a debrief výcviku"],correct:1,exp:"Spoločná fáza = skupinová dynamika pod tlakom zadržania. Zameriava sa na spoluprácu bez verbálnej komunikácie, rolu leadra, skupinové rozhodovanie."},
+    {q:"Kedy začína reintegrácia?",opts:["Až po 72-hodinovom zdravotnom protokole","Okamžite ako záchranné jednotky odovzdajú ISOP — zdravotná starostlivosť + SERE debrief súbežne","Reintegrácia je dobrovoľná","Až na národnej úrovni"],correct:1,exp:"Reintegrácia začína OKAMŽITE po odovzdaní ISOP. SERE debrief (zber INTEL) prebieha paralelne so zdravotnou starostlivosťou — informácie majú krátkodobú platnosť."},
+    {q:"Za akých podmienok má hnutie odporu nárok na POW status (čl. 4 ŽK III)?",opts:["Stačí byť príslušníkom akejkoľvek organizovanej skupiny","Musia: mať zodpovednú osobu na čele, viditeľný rozoznávací znak, nosiť zbrane otvorene a dodržiavať vojnové zákony — všetky 4 podmienky","Stačí uniforma a legitimácia","POW status len pre pravidelnú armádu"],correct:1,exp:"Čl. 4 ŽK III — hnutia odporu: 1. Zodpovedná osoba na čele, 2. Pevný rozoznávací znak viditeľný na diaľku, 3. Zbrane nosia otvorene, 4. Dodržiavajú vojnové zákony. Všetky 4 podmienky súčasne."},
+    {q:"Čo znamená ORANŽOVÁ vrstva semafora?",opts:["Vojensky citlivé — vydávajú sa po červených","Rodina, všeobecné informácie o práci, bezpečnostné postupy — vydávajú sa opatrne, postupne, v najmenších dávkach","Verejné informácie — počasie, zázemie","Fyzický stav — vydávajú sa na začiatku"],correct:1,exp:"Oranžová = stredná citlivosť. Rodina, práca, bezpečnostné postupy na všeobecnej úrovni. Vydávaj len keď musíš, po najmenších dávkach, vždy po zelenej vrstve."},
+    {q:"Prečo sa pri výsluchu neoprávňuješ počas odpovede?",opts:["Oprava spomaľuje tempo výsluchu a mätie HT","Opravovanie signalizuje klamstvo alebo nervozitu — HT to vníma ako indikátor citlivých informácií","Oprava nie je problém ak sú informácie na zelenej úrovni","Oprava môže prezradiť jazykové schopnosti"],correct:1,exp:"Opravovanie sa počas odpovede signalizuje klamstvo alebo nervozitu. HT to vníma ako indikátor, že si sa dotkol citlivej informácie. Dobre premysli odpoveď PRED tým ako začneš hovoriť."},
+    {q:"Čo je ZELENÁ vrstva semafora?",opts:["Informácie o taktických pohyboch — opatrne","Verejné informácie bez taktickej hodnoty: počasie, zázemie, bývanie, šport, oblečenie. Možno vydávať voľne.","Zdravotný stav","Informácie o zbrojnom systéme"],correct:1,exp:"Zelená vrstva = verejné informácie bez taktickej hodnoty. Počasie, zázemie, bývanie, šport, oblečenie. Slúži na vyplnenie výsluchu bez straty cenných informácií. Vydávaj voľne."},
+    {q:"Čo sú Ochranné mocnosti podľa čl. 8 ŽK III?",opts:["Vojenské sily NATO pre ochranu táborov","Neutrálne štáty poverené obhajovaním záujmov strán v konflikte — kontrola dodržiavania konvencie; ak nie sú určené, úlohu prevezme MČK","Mimovládne organizácie bez právomocí","Medzinárodný súdny dvor"],correct:1,exp:"Ochranné mocnosti (čl. 8) = neutrálne štáty poverené obhajovaním záujmov. Môžu vymenovať delegátov na kontrolu táborov. Strany konfliktu im musia uľahčiť prístup. Bez určenej mocnosti: MČK."},
+    {q:"Prečo je fáza prepustenia stále riziková?",opts:["Zadržaný je fyzicky vyčerpaný","Záchranná akcia je chaotická — riziko priateľskej paľby; záchranári nevedia ihneď odlíšiť ISOP od ENY; po prepustení nasleduje ďalší únik a prežitie","HT môže zabiť v poslednej chvíli","Riziko je minimálne — záchranáre sú profesionáli"],correct:1,exp:"Fáza prepustenia je stále riziková: chaos záchrannej akcie, riziko priateľskej paľby, overenie identity (ISOPREP). Po prepustení: ďalší únik, prežitie, vyhľadanie pomoci."},
+    {q:"Ako správne reaguješ keď HT prejde z priateľského tónu na ostrý?",opts:["Reagovať rovnako agresívne","Zachovaj emocionálnu rovnováhu, nerob ústupky, pokračuj v semaforovom prístupe — výcvik CAC/R2I ťa na tieto prechody pripravuje","Okamžite poskytnúť oranžové vrstvy","Mlčať úplne"],correct:1,exp:"Prechod z priateľského na ostrý = zámerná destabilizácia. Správna reakcia: zachovaj rovnováhu, nerob ústupky (potvrdil by si, že technika funguje). Pokračuj v semaforovom prístupe."}
+  ],
+  x: [
+    {q:"Čo je RF a aké sú dva základné spôsoby komunikácie ISOP s RF?",opts:["RF = Radio Frequency; spôsoby: šifrovaná a nešifrovaná sieť","RF = Recovery Force — záchranná jednotka; RADIO (rádiostanica, sat. telefón, GSM) a NORDO (No Radio — vizuálna a akustická signalizácia)","RF = Rescue Flight; spôsoby: laser a dym","RF = Recon Force; spôsoby: GTAS a kódovaná správa"],correct:1,exp:"RF = Recovery Force. Dva základné spôsoby: 1) RADIO — rádiostanica, satelitný telefón, GSM/PLS; 2) NORDO (No Radio) — GTAS, RAS, vizuálna/akustická signalizácia."},
+    {q:"Čo ISOP komunikuje RF pri RADIO kontakte a v akom poradí?",opts:["Poloha → zdravotný stav → zbrane","Autentifikácia → poloha (SARNEG/SARDOT) → počet osôb → zdravotný stav → ENY → signalizačné prostriedky","Heslo → zdravotný stav → ID card → poloha","Krvná skupina → poloha → meno → ISOPREP číslo"],correct:1,exp:"Poradie pri RADIO kontakte: 1. Autentifikácia, 2. Poloha (SARNEG/SARDOT), 3. Počet osôb, 4. Zdravotný stav, 5. ENY detekcia, 6. Signalizačné prostriedky. Potom sa riadi pokynmi RF."},
+    {q:"Ako funguje SARNEG?",opts:["Špeciálna anténa na záchranné frekvencie","Search And Rescue Numeric Encryption Grid — kódovanie čísel kódovacím slovom o 10 rôznych písmenách (každé = číslica 0–9) v nezabezpečenej sieti","Satelitný navigačný systém záchranných tímov","Metóda určovania polohy pomocou troch SARDOT bodov"],correct:1,exp:"SARNEG = kódovanie číselných údajov kódovacím slovom v nezabezpečenej sieti. Slovo má presne 10 rôznych písmen = 10 číslic 0–9. Príklad: HOCKEYSTAR → H=0, O=1, C=2..."},
+    {q:"Aký je rozdiel medzi SARNEG a SARDOT?",opts:["SARNEG denný, SARDOT týždenný","SARNEG kóduje čísla písmenami; SARDOT je vopred dohodnutý bod v teréne — ISOP hlási polohu ako azimut a vzdialenosť do SARDOT v neutajovanej sieti","SARNEG pozemný, SARDOT vzdušný","SARNEG = RADIO, SARDOT = NORDO"],correct:1,exp:"SARNEG = kódovacia metóda pre čísla. SARDOT = konkrétny, pomenovaný bod v teréne zo SPINS. ISOP hlási polohu ako azimut + vzdialenosť k SARDOT — bez GPS súradníc."},
+    {q:"Čo je GTAS, aké sú minimálne rozmery a čo urobíš ihneď po vytvorení?",opts:["Ground To Air Signal — min. 10×10m; zostať pri signáli","Ground To Air Signals — min. 5×5m, písmená 6m × 1m; po vytvorení IHNEĎ vyhľadaj kryt — viditeľné aj nepriateľovi","Ground Tactical Air System — rozmery podľa SPINS; zostatok pri signáli","Špeciálna anténa — min. 3×3m; signalizovať aj rádiom"],correct:1,exp:"GTAS = Ground To Air Signals (NORDO). Rozmery: 5×5m min., písmená 6m dlhé, 1m široké. Kontrastné materiály. Po vytvorení OKAMŽITE vyhľadaj kryt — GTAS je viditeľné aj nepriateľovi!"},
+    {q:"Čo je RAS a kedy sa umiestni?",opts:["Radio Activation Signal — aktivuje sa keď má ISOP rádio","Recovery Activation Signal — signál 'Som tu a som pripravený k záchrane'; umiestni sa pri incidente počas ICOA, viditeľný 360°, bezpečné miesto","Rescue Approach Signal — pre pristátie vrtuľníka","Radio Authentication Signal — overovanie identity"],correct:1,exp:"RAS = Recovery Activation Signal — 'Som tu a som pripravený k záchrane.' Umiestni sa pri incidente počas ICOA. Viditeľný 360°, bezpečné miesto. Tvar a farbu udávajú SPINS."},
+    {q:"Aký je správny postup NTP (Non-Threatening Posture)?",opts:["Rozbehnúť sa oproti záchrancom s rukami hore","Zaist zbrane, ulož do púzdier, chrbtom ku záchrancom s rukami nad hlavou, ID card viditeľne, prostriedok spojenia v druhej ruke; NEROZBIEHAJ SA bez výslovného pokynu","Ľahnúť na zem tvárou dole, zbrane odhodiť","Zostať v kúrte s namierenou zbraňou"],correct:1,exp:"NTP: 1. Zaist zbrane. 2. Uložiť do púzdier. 3. Chrbtom ku záchrancom, ruky nad hlavou. 4. ID card viditeľne, prostriedok spojenia v druhej ruke. 5. NIKDY bez pokynu k záchrancom — riziko priateľskej paľby."},
+    {q:"Čo je DURESS WORD a aká je reakcia RF?",opts:["Slovo potvrdzujúce bezpečnosť ISOP","Nátlakové slovo — varovanie že ISOP vysiela pod nátlakom; RF nepristúpi na komunikáciu/extrakciu a zmení kódy pre ostatné jednotky","Záchranné slovo pre núdzový protokol","Kódové slovo pre zranenie"],correct:1,exp:"DURESS WORD = varovanie, že ISOP vysiela pod nátlakom. RF vie, že kontakt je kompromitovaný a nepristúpi na extrakciu. Kódy sa okamžite zmenia pre ostatné jednotky."},
+    {q:"Aká je správna forma troch signálnych ohnísk?",opts:["Tri ohne v rade, 10m od seba","Tri ohne v trojuholníku, 15–23m od seba — trojuholník je medzinárodne rozpoznateľný; v rade z nízkeho uhla vyzerajú ako jeden oheň","Dva ohne + dymovnice po stranách","Jeden veľký oheň v strede"],correct:1,exp:"Správna forma: TRI ohne v TROJUHOLNÍKU, 15–23m od seba. Trojuholník je medzinárodný núdzový signál. Tri ohne v rade sú nesprávne — z nízkeho uhla vyzerajú ako jeden."},
+    {q:"Aký je rozdiel medzi signalizáciou v nebojovej a bojovej situácii?",opts:["V oboch situáciách z najvyššieho bodu — bezpečnosť nie je prioritou","Nebojová: najvyššie miesto, max. viditeľnosť; bojová: viditeľné zo vzduchu, ALE medzi miestom signalizácie a ENY musí byť terénna prekážka","Nebojová: z lesa; bojová: z otvoreného priestranstva","V bojovej sa signalizácia nevykonáva"],correct:1,exp:"Nebojová: najvyššie miesto, max. viditeľnosť. Bojová: viditeľné zo vzduchu, ale terénna prekážka (kopec, les) musí maskovať signály pred ENY. Bezpečnosť ISOP je prioritou."},
+    {q:"Čo obsahuje sekcia 4 ISOPREP a prečo je kritická?",opts:["Uniformné informácie — veľkosti oblečenia","Autentifikačné výpovede (4 vety z osobnej minulosti, min. 4 otázky z každej) a autentifikačné číslo — RF overuje identitu ISOP práve cez tieto údaje; bez správnych odpovedí extrakcia neprebehne","Výcvikové informácie","Kontaktné informácie rodiny"],correct:1,exp:"Sekcia 4 = Autentifikačné informácie. 4 autentifikačné výpovede (min. 4 otázky z každej) + autentifikačné číslo (4-miestne, bez nuly, bez opakovania). RF overuje ISOP práve cez tieto údaje."},
+    {q:"Prečo sú GLO tape a IR Glint tape takticky výhodnejšie ako MS2000 strobe?",opts:["Sú lacnejšie","Sú PASÍVNE — viditeľné len cez NVG, pre ENY bez NVG neviditeľné. MS2000 je aktívny záblesk viditeľný aj ENY s NVG","GLO tape má väčší dosah","MS2000 spotrebúva batériu rýchlo"],correct:1,exp:"GLO/IR Glint tape = pasívne prvky viditeľné len cez NVG záchranárov. Pre ENY bez NVG neviditeľné = nízka demaskácia. MS2000 je aktívny — ak ENY má NVG, záblesk ich upozorní."},
+    {q:"Čo ISOP komunikuje pri NORDO kontakte s RF?",opts:["Iba GTAS sign — RF si ostatné zistí","Vlastná pozícia (GTAS/RAS), signalizácia a identifikácia cez kódy zo SPINS alebo ISOPREP údaje","Iba vizuálna signalizácia — bez verbálnej","Meno, hodnosť, dátum narodenia"],correct:1,exp:"NORDO komunikácia: 1. Vlastná pozícia (GTAS/RAS). 2. Signalizácia (dostupné prostriedky). 3. Identifikácia — kódy zo SPINS alebo fyzické overenie ISOPREP pri kontakte."},
+    {q:"Čo sa stane s PR kódmi po ich použití ISOP v kompromitovanej situácii?",opts:["Zostávajú platné do konca operácie","Pre ISOP platia počas celého úniku; pre ostatné jednotky v AOR sa OKAMŽITE menia","Menia sa každých 6 hodín automaticky","Kódy sú len pre ISOP — nikto iný ich nemôže zneužiť"],correct:1,exp:"Pre ISOP kódy platia po celú dobu úniku. Pre OSTATNÉ jednotky sa OKAMŽITE menia — zabraňuje sa falošnej komunikácii s RF."},
+    {q:"Aké sú minimálne požiadavky na autentifikačné číslo v ISOPREP?",opts:["Ľubovoľné 6-miestne číslo","4-miestne, sčítateľné/odčítateľné/násobiteľné; bez nuly, bez opakovania, bez sekvencie, neodvoditeľné z verejných údajov","4-miestne totožné s posledným štvorčíslím osobného čísla","Číslo zodpovedajúce PR NUMBER zo SPINS"],correct:1,exp:"Autentifikačné číslo: 4-miestne. Sčítateľné/odčítateľné/násobiteľné. Nesmie: obsahovať nulu, opakovať číslice, ísť vzostupne ani zostupne, byť odvoditeľné z verejných informácií."},
+    {q:"Prečo zrkadielko ako signalizačný prostriedok zlyháva za určitých podmienok?",opts:["Je príliš ťažké","Funguje len na odraz slnka — zlyhá pri hmle, nízkej oblačnosti a osvetlení kabíny pilota; dosah až 10km za ideálnych podmienok","Prezradí ENY rýchlejšie ako záchrancom","Funguje len v priamom pohľade zhora"],correct:1,exp:"Zrkadielko funguje na odraz slnečného svetla. Zlyhá pri: hmle, nízkej oblačnosti, osvetlení kabíny pilota. Napriek limitom: ľahké, trvanlivé, bez batérií."},
+    {q:"V akom jazyku sa vypĺňa ISOPREP?",opts:["Výhradne v angličtine — bez výnimky","Primárne v angličtine; ak vojak neovláda AJ, môže vyplniť v rodnom jazyku — jazyk sa uvedie na určenom mieste formulára","Vo vlastnom jazyku vojaka","V kódovanom jazyku podľa SARNEG"],correct:1,exp:"ISOPREP sa primárne vypĺňa v angličtine. Ak vojak neovláda AJ, môže vyplniť v rodnom jazyku — uviesť to v hornom rohu formulára. RF musí rozumieť obsahu pri autentifikácii."},
+    {q:"Ktorý prostriedok je vhodný výhradne na nočnú signalizáciu?",opts:["Dymovnica — dym je viditeľnejší v noci","IR Glint tape a GLO tape — pasívne, viditeľné len cez NVG; cez deň pre záchranárov bez NVG prakticky neviditeľné","Signalizačné zrkadielko — odráža mesačné svetlo","VS-17 panel — oranžová farba je v noci kontrastnejšia"],correct:1,exp:"IR Glint tape a GLO tape = pasívne prvky na nočné použitie s NVG. Cez deň pre ľudské oko neviditeľné. V noci pod IR svetlom záchranárov svietia jasne. Ideálne pre nočné extrakcie s nízkou demaskáciou."},
+    {q:"Aké sú 4 pravidlá extrakcie?",opts:["Signalizovať, utiecť k záchrancom, vzdať zbrane, poskytnúť číslo ISOPREP","Poznaj signály a heslá; správne vyplň ISOPREP a pamätaj si údaje; riaď sa pokynmi RF; neohrozuj seba ani RF","Zaujmi NTP, spusť signalizáciu, nadviazaj RADIO, čakaj na DAR","Vyplň METHANE, aktivuj RAS, vytvor GTAS, zaujmi NTP"],correct:1,exp:"4 pravidlá extrakcie: 1. Poznaj signály a heslá (PR kódy). 2. Správne vyplň ISOPREP, pamätaj si údaje. 3. Riaď sa pokynmi RF. 4. Neohrozuj seba ani RF."},
+    {q:"Heslo týždňa je GLORY. RF sa pýta na druhé písmeno. Čo odpovieš?",opts:["Oscar (O je druhé v abecede po G)","Lima (L je druhé písmeno slova GLORY)","Golf (G je prvé)","Romeo (R je štvrté)"],correct:1,exp:"GLORY: G-L-O-R-Y. Druhé písmeno = L = Lima (NATO fonetická abeceda). RF takto overí identitu bez toho, aby celé heslo zaznelo v sieti. Každé písmeno sa overuje zvlášť."}
+  ]
+};
+
+const quizState = {};
+
+function initQuiz(mod) {
+  if (!quizState[mod]) {
+    quizState[mod] = { current: 0, score: 0, answered: false };
+  }
+  renderQuiz(mod);
+}
+
+function renderQuiz(mod) {
+  const st = quizState[mod];
+  const qs = quizData[mod];
+  const el = document.getElementById('quiz-' + mod);
+  if (!el) return;
+
+  if (st.current >= qs.length) {
+    const pct = Math.round(st.score / qs.length * 100);
+    let rating, col;
+    if (pct >= 90) { rating = 'Výborne — Bojový štandard'; col = '#4a9e6a'; }
+    else if (pct >= 75) { rating = 'Dobre — Splnené minimum'; col = '#d4a44a'; }
+    else if (pct >= 60) { rating = 'Priemerné — Zopakuj materiál'; col = '#d4a44a'; }
+    else { rating = 'Nedostatočné — Nutné opakovanie modulu'; col = '#d45f5f'; }
+    el.innerHTML = `<div class="rcard">
+      <div class="rscore" style="color:${col}">${st.score}/${qs.length}</div>
+      <div class="rlabel">${pct} % správnych odpovedí</div>
+      <div class="rrating" style="color:${col}">${rating}</div>
+      <button class="rbtn" onclick="restartQuiz('${mod}')">Zopakovať test</button>
+    </div>`;
+    const dots = ['s','e','r','x'];
+    if (dots.includes(mod) && pct >= 60) {
+      const d = document.getElementById('pfd-' + mod);
+      if (d) d.className = 'pfd d' + mod;
+    }
+    return;
+  }
+
+  const q = qs[st.current];
+  const pct = Math.round(st.current / qs.length * 100);
+  el.innerHTML = `
+    <div class="qhdr">
+      <div class="qpw"><div class="qpb" style="width:${pct}%"></div></div>
+      <span class="qpt">${st.current + 1} / ${qs.length}</span>
+    </div>
+    <div class="card">
+      <div class="qnum">Otázka ${st.current + 1} z ${qs.length} · Skóre: ${st.score}</div>
+      <div class="qtext">${q.q}</div>
+      <div class="opts">
+        ${q.opts.map((o,i) => `<button class="ob" onclick="answer('${mod}',${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}
+      </div>
+      <div id="fb-${mod}"></div>
+      <button class="nbtn" id="nb-${mod}" style="display:none" onclick="nextQ('${mod}')">${st.current + 1 < qs.length ? 'Ďalšia otázka →' : 'Zobraziť výsledok →'}</button>
+    </div>`;
+  st.answered = false;
+}
+
+function answer(mod, i) {
+  const st = quizState[mod];
+  if (st.answered) return;
+  st.answered = true;
+  const q = quizData[mod][st.current];
+  document.querySelectorAll('#quiz-' + mod + ' .ob').forEach(b => b.disabled = true);
+  const btns = document.querySelectorAll('#quiz-' + mod + ' .ob');
+  const fb = document.getElementById('fb-' + mod);
+  if (i === q.correct) {
+    btns[i].classList.add('correct');
+    fb.className = 'fb fbok';
+    fb.innerHTML = '<b>Správne!</b> ' + q.exp;
+    st.score++;
+  } else {
+    btns[i].classList.add('wrong');
+    btns[q.correct].classList.add('reveal');
+    fb.className = 'fb fberr';
+    fb.innerHTML = '<b>Nesprávne.</b> ' + q.exp;
+  }
+  document.getElementById('nb-' + mod).style.display = 'block';
+}
+
+function nextQ(mod) {
+  quizState[mod].current++;
+  renderQuiz(mod);
+}
+
+function restartQuiz(mod) {
+  quizState[mod] = { current: 0, score: 0, answered: false };
+  renderQuiz(mod);
+}
+
+function showMod(mod) {
+  document.querySelectorAll('.module-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.mod-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('pg-' + mod).classList.add('active');
+  const tabs = document.querySelectorAll('.mod-tab');
+  const order = ['home','s','e','r','x','o'];
+  const idx = order.indexOf(mod);
+  if (tabs[idx]) tabs[idx].classList.add('active');
+  const labels = {home:'Prehľad', s:'Survival', e:'Evasion', r:'Resistance', x:'Extraction', o:'Celkový prehľad'};
+  const pft = document.getElementById('pf-text');
+  if (pft) pft.textContent = labels[mod] || '';
+  window.scrollTo(0, 0);
+}
+
+function showSec(mod, sec) {
+  const page = document.getElementById('pg-' + mod);
+  page.querySelectorAll('.section-content').forEach(s => s.classList.remove('active'));
+  page.querySelectorAll('.sec-tab').forEach(t => t.classList.remove('active'));
+  const secEl = document.getElementById(mod + '-' + sec);
+  if (secEl) secEl.classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function acc(el) {
+  const body = el.querySelector('.acc-body');
+  const arrow = el.querySelector('.acc-arrow');
+  body.classList.toggle('open');
+  arrow.classList.toggle('open');
+}
+</script>
+</body>
+</html>
